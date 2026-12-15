@@ -268,7 +268,15 @@ def touch(c, cid, tg_id, name, username, src, now):
         c.execute("INSERT INTO clients(id,tg_id,name,username,first_seen,last_seen,source) VALUES(?,?,?,?,?,?,?)",
                   (cid, tg_id, name, username, now, now, src or ""))
 
+BOT_UA = ("bot", "crawl", "spider", "slurp", "headless", "preview", "scan", "python-", "curl", "wget", "go-http", "facebookexternal", "lighthouse")
+
+def is_bot(req):
+    ua = (req.headers.get("User-Agent") or "").lower()
+    return not ua or any(x in ua for x in BOT_UA)
+
 async def api_ev(req):
+    if is_bot(req):
+        return web.json_response({"ok": True})
     b = await read_json(req)
     cid, tg_id, name, username, start = ident(b)
     if not cid:
@@ -299,7 +307,8 @@ async def api_ev(req):
             ts = ts if abs(ts - now) < 86400 else now
             data = json.dumps(d, ensure_ascii=False)[:3000]
             c.execute("INSERT INTO events(client_id,ts,type,data) VALUES(?,?,?,?)", (cid, ts, t, data))
-            c.execute("UPDATE clients SET last_action=? WHERE id=?", (describe(t, d), cid))
+            if t != "ping":
+                c.execute("UPDATE clients SET last_action=? WHERE id=?", (describe(t, d), cid))
             if t == "open":
                 c.execute("UPDATE clients SET visits=visits+1 WHERE id=?", (cid,))
             if t == "gen":
@@ -404,12 +413,14 @@ async def api_admin(req):
         if act == "list":
             day = now - 86400
             k = {
-                "today": c.execute("SELECT COUNT(*) FROM clients WHERE last_seen>?", (day,)).fetchone()[0],
+                "today": c.execute("SELECT COUNT(*) FROM clients WHERE last_seen>? AND (id LIKE 'tg:%' OR has_lead=1 OR EXISTS(SELECT 1 FROM events e WHERE e.client_id=clients.id AND e.type NOT IN ('open','ping')))", (day,)).fetchone()[0],
                 "built": c.execute("SELECT COUNT(*) FROM clients WHERE builds>0 AND last_seen>?", (day,)).fetchone()[0],
                 "leads": c.execute("SELECT COUNT(*) FROM leads WHERE ts>?", (day,)).fetchone()[0],
             }
-            rows = c.execute("SELECT id,name,username,last_seen,status,last_action,has_lead,builds,visits,source FROM clients ORDER BY last_seen DESC LIMIT 300").fetchall()
-            return web.json_response({"ok": True, "k": k, "rows": [dict(r) for r in rows]})
+            act = "(id LIKE 'tg:%' OR has_lead=1 OR EXISTS(SELECT 1 FROM events e WHERE e.client_id=clients.id AND e.type NOT IN ('open','ping')))"
+            rows = c.execute(f"SELECT id,name,username,last_seen,status,last_action,has_lead,builds,visits,source FROM clients WHERE {act} ORDER BY last_seen DESC LIMIT 300").fetchall()
+            hidden = c.execute(f"SELECT COUNT(*) FROM clients WHERE NOT {act} AND last_seen>?", (day,)).fetchone()[0]
+            return web.json_response({"ok": True, "k": k, "hidden": hidden, "rows": [dict(r) for r in rows]})
         if act == "client":
             cid = str(b.get("id", ""))[:60]
             cl = c.execute("SELECT * FROM clients WHERE id=?", (cid,)).fetchone()
