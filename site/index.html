@@ -2813,5 +2813,20 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)start();else if(
 #bnOut .btn{width:100%;justify-content:center;margin-top:10px}#bnOut p{font-size:12.5px;color:var(--mut);margin:12px 2px 0;line-height:1.45}
 .bn-gift{position:relative;z-index:3;margin:10px auto 0;width:min(560px,calc(100% - 28px));background:var(--ink);color:#0a0a0a;border-radius:18px;padding:13px 15px}.bn-gift b{display:block;font-size:15.5px;margin-bottom:3px}.bn-gift small{display:block;font-size:12.5px;color:#444;line-height:1.4}.bn-gift div{display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;padding-top:7px;border-top:1px solid rgba(0,0,0,.12)}.bn-gift div span{color:#555}
 </style>
+<style>
+html,body{overscroll-behavior:none}
+.view{overscroll-behavior-y:contain}
+.hchips,.dch,.chips,.recent,.goal,.fst,.exc,#bar,.ck-tabs,.ck-qr,.ck-nc,.rs-row,#oknA .ch{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.c3d,.f3d,.p3d{overscroll-behavior:contain}
+</style>
+<script>
+/* Telegram: не сворачивать мини-приложение свайпом вниз, развернуть на весь экран, чёрная шапка */
+(function(){var w=window.Telegram&&Telegram.WebApp;if(!w||!w.initData)return;try{w.ready();w.expand();if(w.disableVerticalSwipes)w.disableVerticalSwipes();if(w.setHeaderColor)w.setHeaderColor('#0a0a0a');if(w.setBackgroundColor)w.setBackgroundColor('#0a0a0a');if(w.setBottomBarColor)w.setBottomBarColor('#0a0a0a');w.onEvent&&w.onEvent('viewportChanged',function(){if(!w.isExpanded)w.expand()})}catch(e){}})();
+/* Карусели: если палец пошёл вбок — страница не уезжает вниз */
+(function(){var SEL='.c3d,.f3d,.p3d',x0=0,y0=0,el=null,md=null;
+document.addEventListener('touchstart',function(e){el=e.target.closest&&e.target.closest(SEL);md=null;if(el){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+document.addEventListener('touchmove',function(e){if(!el)return;var t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(!md&&(Math.abs(dx)>6||Math.abs(dy)>6))md=Math.abs(dx)>Math.abs(dy)?'h':'v';if(md==='h'&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('touchend',function(){el=null;md=null},{passive:true});})();
+</script>
 </body>
 </html>
