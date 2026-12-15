@@ -486,9 +486,41 @@ async def api_admin(req):
     return web.json_response({"ok": False}, status=400)
 
 # ---------- статика ----------
+TEXT_TYPES = {".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml"}
+_gz = {}
+
+def text_file(path):
+    """Текстовые файлы витрины отдаём сжатыми (gzip) — в Telegram открывается заметно быстрее."""
+    if path == "/":
+        path = "/index.html"
+    ext = os.path.splitext(path)[1].lower()
+    if ext not in TEXT_TYPES or ".." in path:
+        return None
+    full = os.path.realpath(os.path.join(SITE, path.lstrip("/")))
+    if not full.startswith(os.path.realpath(SITE) + os.sep) or not os.path.isfile(full):
+        return None
+    m = os.path.getmtime(full)
+    hit = _gz.get(full)
+    if not hit or hit[0] != m:
+        import gzip
+        raw = open(full, "rb").read()
+        hit = (m, raw, gzip.compress(raw, 6))
+        _gz[full] = hit
+    return TEXT_TYPES[ext], hit[1], hit[2]
+
 @web.middleware
 async def headers(req, handler):
-    resp = await handler(req)
+    tf = text_file(req.path) if req.method == "GET" and not req.path.startswith("/api/") else None
+    if tf:
+        ctype, raw, gz = tf
+        if "gzip" in req.headers.get("Accept-Encoding", ""):
+            resp = web.Response(body=gz, content_type=ctype, charset="utf-8" if ctype != "image/svg+xml" else None)
+            resp.headers["Content-Encoding"] = "gzip"
+        else:
+            resp = web.Response(body=raw, content_type=ctype)
+        resp.headers["Vary"] = "Accept-Encoding"
+    else:
+        resp = await handler(req)
     p = req.path
     if p.startswith("/api/"):
         resp.headers["Cache-Control"] = "no-store"
