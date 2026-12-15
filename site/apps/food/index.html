@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Olive & Fire — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#fff;--surface:#f5f3ef;--surface2:#e9e5de;--ink:#1d1a16;--mut:#68625a;--acc:#cc4520;--on:#fff;--r:20px;--rs:16px;--fh:"DM Sans",sans-serif;--fb:"DM Sans",sans-serif;--hw:800;--hls:-.03em;--clubbg:linear-gradient(135deg,#e4572e,#9b2c12);--promobg:#1d1a16;--promoink:#fff}
+#sp{--spbg:#e4572e;--spink:#fff}#sp .lg{font-size:40px}
+.c{width:210px}.c .im{aspect-ratio:1}
+.addr{display:flex;align-items:center;gap:8px;font-weight:700}.addr small{display:block;color:var(--mut);font-weight:500;font-size:12px}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Olive & Fire',logo:'Olive & Fire',tagline:'дровяная печь · Барселона',pushIcon:'OF',cur:'€',rate:1/38,mode:'cart',card:'top',catStyle:'list',catTitle:'Меню',catWord:'блюд',eta:'25–35 мин',delivery:'бесплатно',
+okBtn:'Мои заказы',bkTitle:'Заказы',addLabel:'В корзину',optLbl:'Размер',addLbl:'Добавить',likeMsg:'Сохранили в любимое',
+nav:[{id:'home',label:'Главная',icon:'home'},{id:'catalog',label:'Меню',icon:'pizza'},{id:'bookings',label:'Заказы',icon:'bag'},{id:'profile',label:'Профиль',icon:'user'}],
+top:'<div class="addr" style="flex:1"><svg class="i" viewBox="0 0 24 24" style="color:var(--acc)"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Доставка · 25–35 мин</small>Barcelona, Passeig de Gràcia 12 ▾</div></div><button class="ib" data-push="Olive & Fire|Сегодня второй тирамису в подарок к заказу от 25 €"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></button>',
+home:[{type:'search',ph:'Пицца, паста, морепродукты…'},
+ {type:'hero',img:'img/1.jpg',k:'из дровяной печи',t:'Пицца за 90 секунд',s:'450 °C и моцарелла из Неаполя',cta:'Смотреть меню',go:'catalog'},
+ {type:'icons',items:[['pizza','Пицца'],['fire','Паста'],['fish','Море'],['cup','Десерты']]},
+ {type:'hcards',title:'Чаще всего заказывают',more:'catalog',ids:['f1','f6','f8','f5','f7'],style:'top'},
+ {type:'promo',k:'только сегодня',t:'Тирамису в подарок',s:'к заказу от 25 €',img:'img/4.jpg',push:'Olive & Fire|Подарок добавится в корзину автоматически'},
+ {type:'list',title:'Быстрее всего',ids:['f2','f4']}],
+items:[
+ {id:'f1',t:'Маргарита с буратой',s:'Томаты, бурата, базилик',cat:'Пицца',img:'img/1.jpg',price:420,rating:4.9,n:860,badge:'Хит',tags:['30 см','Вегетарианское'],desc:'Классика из дровяной печи, бурата кладётся после выпечки.',opts:[['30 см',0],['40 см',180]],adds:[['Острое масло',30],['Пармская ветчина',120]]},
+ {id:'f2',t:'Тальятелле качо-э-пепе',s:'Пекорино, чёрный перец',cat:'Паста',img:'img/2.jpg',price:380,rating:4.8,n:420,tags:['Свежая паста'],desc:'Паста ручной работы, соус из пекорино романо.',opts:[['Порция',0],['Большая',120]]},
+ {id:'f3',t:'Морское ассорти',s:'Сибас, креветки, кальмар',cat:'Море',img:'img/3.jpg',price:890,rating:4.9,n:210,tags:['на двоих','Гриль'],desc:'Улов дня на гриле с лимоном и оливковым маслом.'},
+ {id:'f4',t:'Тирамису',s:'Маскарпоне, эспрессо',cat:'Десерты',img:'img/4.jpg',price:220,rating:5.0,n:640,tags:['Домашний'],desc:'Готовим утром, подаём холодным.',adds:[['Эспрессо',90]]},{id:'f5',t:'Диавола',s:'Острая салями, моцарелла, чили',cat:'Пицца',img:'img/5.jpg',price:494,rating:4.9,n:540,tags:['Острое','30 см'],desc:'Пицца из дровяной печи с острой салями.',opts:[['30 см',0],['40 см',190]]},
+ {id:'f6',t:'Спагетти неро с креветками',s:'Чернила каракатицы, креветки',cat:'Паста',img:'img/6.jpg',price:646,rating:4.9,n:310,badge:'Шеф рекомендует',tags:['Море','Хит шефа'],desc:'Чёрные спагетти с тигровыми креветками и чесноком.'},
+ {id:'f7',t:'Бурата с томатами',s:'Бурата, томаты, базилик',cat:'Закуски',img:'img/7.jpg',price:456,rating:4.95,n:420,tags:['Вегетарианское'],desc:'Сливочная бурата и сладкие томаты с оливковым маслом.'},
+ {id:'f8',t:'Паэлья с морепродуктами',s:'Мидии, креветки, лимон',cat:'Море',img:'img/8.jpg',price:912,rating:4.9,n:260,badge:'На двоих',tags:['На двоих','25 мин'],desc:'Паэлья в чугунной сковороде на двоих.'}],
+bookings:[{t:'Заказ №4718',w:'сегодня, 19:30 · предзаказ к столу',st:'Готовим к 19:30',img:'img/5.jpg',d:'10',m:'дек'},{t:'Заказ №4690',w:'28 ноя · паэлья на двоих',st:'Доставлен',done:true,img:'img/8.jpg'},{t:'Заказ №4712',w:'вчера · 3 блюда',st:'Доставлен',done:true,img:'img/1.jpg'}],
+club:{since:'гость с 2025',k:'Карта гостя',level:'Every 6th',pts:'4 из 6 пицц',next:'6-я в подарок',pct:66,note:'Каждая 6-я пицца — бесплатно'},
+perks:[['pin','Адреса доставки','Здесь клиент сохранит адреса виллы, офиса и пляжа','2 адреса'],['cal','Забронировать стол','Здесь будет бронь столика с выбором зала и времени','сегодня свободно']],
+pushes:[['Olive & Fire','Пятница! Вторая пицца −50% до 21:00 🍕']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

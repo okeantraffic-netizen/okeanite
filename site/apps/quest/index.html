@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Escape — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0e0b09;--surface:#1a1511;--surface2:#2a221b;--ink:#efe6da;--mut:#a3968a;--line:rgba(255,255,255,.07);--acc:#d0a26a;--on:#0e0b09;--r:16px;--rs:12px;--fh:Cinzel,serif;--fb:Inter,sans-serif;--hw:700;--hls:.02em;--navbg:rgba(14,11,9,.94);--clubbg:linear-gradient(135deg,#4a3420,#0e0b09);--promobg:#2a221b;--promoink:#efe6da;--nextbg:linear-gradient(120deg,#2a1d12,#1a1511)}
+#sp .lg{font-size:40px;letter-spacing:.2em}.c .im{aspect-ratio:3/4}.c{width:200px}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Escape',logo:'ESCAPE',tagline:'квест-комнаты · Нижний Новгород',pushIcon:'E',cur:'₽',rate:1,mode:'slots',dayLbl:'День',slotLbl:'Сеанс',slots:['11:00','12:30','14:00','15:30','17:00','18:30','20:00','21:30'],card:'top',catStyle:'cards',catTitle:'Квесты',catWord:'квестов',
+place:'Escape, ул. Рождественская, 21',okTitle:'Квест забронирован',okWhat:'Квест',okBtn:'Мои брони',bkTitle:'Брони',payLater:'оплата на месте',optLbl:'Сколько игроков',addLbl:'Добавить',
+bookPush:'Ждём команду: {t}. Приходите за 10 минут до начала',likeMsg:'Сохранили',personMsg:'Мастер игры ответит в чате',
+nav:[{id:'home',label:'Главная',icon:'home'},{id:'catalog',label:'Квесты',icon:'key'},{id:'bookings',label:'Брони',icon:'ticket'},{id:'profile',label:'Профиль',icon:'user'}],
+top:'<div style="flex:1"><small class="mut">Сегодня свободно</small><br><b>6 сеансов</b></div><button class="ib" data-push="Escape|Освободился сеанс в «Лаборатории» сегодня в 20:00"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>',
+home:[{type:'html',html:'<h1 class="h" style="font-size:36px;margin:6px 0 0">60 минут,<br>чтобы выбраться</h1><p class="mut" style="margin:6px 0 0">4 комнаты, живые актёры и сложность на выбор</p>'},
+ {type:'hero',img:'img/3.jpg',k:'хоррор · 18+',t:'Коридор',s:'самый страшный квест города',cta:'Выбрать время',open:'q3'},
+ {type:'hcards',title:'Комнаты',more:'catalog',ids:['q1','q2','q4','q3'],style:'top'},
+ {type:'stats',items:[['4','комнаты'],['2–6','игроков'],['31%','выходят вовремя']]},
+ {type:'promo',k:'день рождения',t:'Квест + чаепитие',s:'комната для праздника на 2 часа',img:'img/8.jpg',push:'Escape|Соберём праздник под ключ — напишите дату'},
+ {type:'list',title:'К игре',ids:['q6','q7']}],
+items:[{id:'q1',t:'Кабинет алхимика',s:'Викторианская эпоха',cat:'Квесты',img:'img/1.jpg',price:4500,rating:4.9,n:520,tags:['2–5 игроков','Средняя сложность','60 мин'],desc:'Найдите формулу бессмертия раньше, чем вернётся хозяин.',badge:'Хит',unit:' / команда',opts:[['2–3 игрока',0],['4–5 игроков',1000]]},{id:'q2',t:'Лаборатория',s:'Научный триллер',cat:'Квесты',img:'img/2.jpg',price:5000,rating:4.8,n:380,tags:['3–6 игроков','Сложно'],desc:'Остановите эксперимент до заражения города.',unit:' / команда',opts:[['3–4 игрока',0],['5–6 игроков',1000]]},{id:'q3',t:'Коридор',s:'Хоррор с актёром',cat:'Квесты',img:'img/3.jpg',price:6000,rating:4.9,n:290,tags:['18+','Актёр','Очень страшно'],desc:'Квест с живым актёром — не для слабонервных.',badge:'18+',unit:' / команда'},{id:'q4',t:'Детектив',s:'Расследование',cat:'Квесты',img:'img/4.jpg',price:4200,rating:4.8,n:410,tags:['2–4 игрока','Логика'],desc:'Найдите убийцу по уликам на доске.',unit:' / команда'},{id:'q5',t:'Команда',s:'Корпоратив',cat:'События',img:'img/5.jpg',price:15000,rating:4.9,n:64,tags:['до 20 человек','2 комнаты'],desc:'Тимбилдинг: соревнование двух команд.',unit:' / событие'},{id:'q6',t:'Фото команды',s:'Фото с табличкой',cat:'Добавки',img:'img/8.jpg',price:0,rating:4.9,n:900,tags:['Бесплатно'],desc:'Пришлём фото в приложение сразу после игры.'},{id:'q7',t:'Подсказки',s:'3 подсказки в чате',cat:'Добавки',img:'img/7.jpg',price:300,rating:4.7,n:210,tags:['В чате'],desc:'Мастер игры подскажет в Telegram.'},{id:'q8',t:'Праздник',s:'Квест и чай',cat:'События',img:'img/6.jpg',price:8900,rating:4.9,n:88,tags:['2 часа','Торт'],desc:'День рождения под ключ.',unit:' / событие'}],
+bookings:[{t:'Кабинет алхимика',w:'суббота 18:30 · 4 игрока',st:'Подтверждено',img:'img/1.jpg',d:'16',m:'дек'},{t:'Детектив',w:'в ноябре · вышли за 52 мин',st:'Пройден',done:true,img:'img/4.jpg'},{t:'Лаборатория',w:'в октябре · не успели',st:'Реванш?',done:true,img:'img/2.jpg'}],
+club:{since:'игрок с 2025',k:'Escape Pass',level:'Мастер',pts:'3 квеста из 4',next:'4-й со скидкой 50%',pct:75,note:'Пройдите все комнаты — получите звание и скидку'},
+perks:[['users','Моя команда','Здесь собирается команда и делится бронь','4 игрока'],['star','Рейтинг команд','Здесь будет таблица лучших по времени','12 место']],
+pushes:[['Escape','Реванш в «Лаборатории»? Для вашей команды −20% до воскресенья']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

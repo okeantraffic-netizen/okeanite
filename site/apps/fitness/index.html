@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Flow — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#000;--surface:#1c1c1e;--surface2:#2c2c2e;--ink:#fff;--mut:#8e8e93;--line:rgba(255,255,255,.1);--acc:#b6f22e;--on:#000;--r:22px;--rs:14px;--fh:Inter,sans-serif;--fb:Inter,sans-serif;--hw:900;--hls:-.04em;--navbg:rgba(28,28,30,.9);--clubbg:linear-gradient(135deg,#1c1c1e,#3a3a3c)}
+#sp{--spbg:#000}#sp .lg{font-size:52px}#sp .lg i{color:var(--acc);font-style:normal}
+.chip{background:#1c1c1e}.chip.on{background:var(--acc);color:#000}
+.c{width:230px}.c .im{aspect-ratio:4/3}
+.day{display:flex;justify-content:space-between;margin:12px 0 4px}.day b{display:block;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:14px}.day small{display:block;text-align:center;font-size:11px;color:var(--mut);margin-bottom:4px}.day .on b{background:var(--acc);color:#000}.day .done b{border:2px solid #30d158;color:#30d158}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Flow',logo:'flow<i>.</i>',tagline:'фитнес · йога · Берлин',pushIcon:'F',cur:'€',rate:1/38,mode:'slots',dayLbl:'День',slotLbl:'Время класса',slots:['07:00','08:30','10:00','12:00','17:30','18:30','19:30','20:30'],card:'top',catStyle:'list',catTitle:'Классы',catWord:'классов',navStyle:'pill',
+place:'Flow Studio, Берлин-Митте',okTitle:'Место за вами',okWhat:'Класс',okBtn:'Моё расписание',bkTitle:'Расписание',payLater:'по абонементу',optLbl:'Уровень',addLbl:'Добавить',
+bookPush:'Через 1 час {t}. Коврик ждёт вас 💚',likeMsg:'Добавили в любимые классы',
+nav:[{id:'home',label:'Сегодня',icon:'bolt'},{id:'catalog',label:'Классы',icon:'yoga'},{id:'bookings',label:'Расписание',icon:'cal'},{id:'profile',label:'Я',icon:'user'}],
+home:[{type:'html',html:'<div class="mut" style="font-size:13px;font-weight:600;text-transform:uppercase;margin-top:4px">Четверг, 10 декабря</div><h1 class="h" style="font-size:38px;margin:2px 0 0">Сегодня</h1><div class="day"><div class="done"><small>пн</small><b>✓</b></div><div class="done"><small>вт</small><b>✓</b></div><div><small>ср</small><b>8</b></div><div class="on"><small>чт</small><b>10</b></div><div><small>пт</small><b>11</b></div><div><small>сб</small><b>12</b></div><div><small>вс</small><b>13</b></div></div>'},
+ {type:'rings',items:[['Движение',420,600,'#ff2d55','ккал'],['Тренировки',28,45,'#b6f22e','мин'],['Стоя',8,12,'#64d2ff','ч']]},
+ {type:'hcards',title:'Рекомендуем на вечер',more:'catalog',ids:['y1','y2','y4'],style:'top'},
+ {type:'stats',title:'Серия',items:[['12','дней подряд'],['3/4','классов'],['−2 кг','за месяц']]},
+ {type:'promo',k:'челлендж декабря',t:'20 классов — худи Flow',s:'осталось 8 · вы в топ-15 студии',icon:'bolt',push:'Flow|Вы продвинулись в челлендже: 12/20'},
+ {type:'list',title:'Ещё сегодня',ids:['y3','y5','y6']}],
+items:[
+ {id:'y1',t:'HIIT Burn',s:'30 мин · высокая интенсивность',cat:'Кардио',img:'img/1.svg',price:450,rating:4.9,n:320,badge:'3 места',tags:['30 мин','≈420 ккал','Тренер Макс'],desc:'Интервалы 40/20 под музыку. Пульс выводим на экран.',opts:[['Новичок',0],['Продвинутый',0]]},
+ {id:'y2',t:'Vinyasa Flow',s:'45 мин · все уровни',cat:'Йога',img:'img/2.svg',price:400,rating:5.0,n:410,tags:['45 мин','Все уровни'],desc:'Динамичная йога с акцентом на дыхание.',opts:[['Все уровни',0]]},
+ {id:'y3',t:'Core 20',s:'20 мин · пресс и спина',cat:'Сила',img:'img/3.svg',price:300,rating:4.8,n:150,tags:['20 мин'],desc:'Короткая тренировка мышц кора.'},
+ {id:'y4',t:'Strength Club',s:'40 мин · гантели и гири',cat:'Сила',img:'img/4.svg',price:450,rating:4.9,n:260,tags:['40 мин','Гири'],desc:'Силовая в малой группе до 8 человек.',opts:[['Новичок',0],['Продвинутый',0]]},
+ {id:'y5',t:'Reformer Pilates',s:'50 мин · на тренажёрах',cat:'Пилатес',img:'img/5.svg',price:700,rating:5.0,n:190,tags:['50 мин','Реформер'],desc:'Пилатес на реформерах, группа до 6 человек.'},
+ {id:'y6',t:'Deep Stretch',s:'15 мин · восстановление',cat:'Йога',img:'img/6.svg',price:200,rating:4.7,n:88,tags:['15 мин'],desc:'Растяжка после работы или тренировки.'}],
+bookings:[{t:'Vinyasa Flow',w:'сегодня, 18:30 · зал 2',st:'Место за вами',img:'img/2.svg',d:'10',m:'дек'},{t:'Reformer Pilates',w:'завтра, 08:30 · зал 1',st:'Место за вами',img:'img/5.svg',d:'11',m:'дек'},{t:'HIIT Burn',w:'8 дек · 07:00',st:'Посещено',done:true,img:'img/1.svg'}],
+club:{since:'в Flow с 2025',k:'Абонемент',level:'Unlimited',pts:'18 дней',next:'до 28 декабря',pct:40,note:'Заморозка на 7 дней — в 1 касание'},
+perks:[['heartbeat','Пульс и калории','Здесь подключатся часы и пульсометр','Apple Watch'],['trend','Прогресс','Здесь будут замеры, фото «до/после» и личные рекорды','−2 кг']],
+pushes:[['Flow','Освободилось место на HIIT Burn в 19:30 — забронировать?']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

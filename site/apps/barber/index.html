@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Blade — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#121212;--surface:#1c1c1c;--surface2:#2a2a2a;--ink:#f2f2f2;--mut:#9e9e9e;--line:rgba(255,255,255,.08);--acc:#c8a07a;--on:#121212;--r:6px;--rs:6px;--fh:Oswald,sans-serif;--fb:Inter,sans-serif;--hw:600;--hls:.02em;--btnr:4px;--navbg:rgba(18,18,18,.94);--clubbg:linear-gradient(135deg,#5a4434,#121212);--promobg:#c8a07a;--promoink:#121212;--nextbg:linear-gradient(120deg,#2a2018,#1c1c1c)}
+#sp .lg{font-size:52px;letter-spacing:.2em;text-transform:uppercase}.h{text-transform:uppercase}.c .im{aspect-ratio:1}.c{width:190px}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Blade',logo:'BLADE',tagline:'барбершоп · Краснодар',pushIcon:'B',cur:'₽',rate:1,mode:'slots',dayLbl:'День',slotLbl:'Время',slots:['10:00','11:00','12:00','13:30','15:00','16:30','18:00','19:30'],card:'top',catStyle:'list',catTitle:'Услуги',catWord:'услуг',
+place:'Blade, ул. Красная, 120',okTitle:'Вы записаны',okWhat:'Услуга',okBtn:'Мои записи',bkTitle:'Записи',payLater:'оплата в барбершопе',optLbl:'Барбер',addLbl:'Добавить',
+bookPush:'Ждём вас: {t}. Кофе сварим к вашему приходу',likeMsg:'Сохранили',personMsg:'У Артёма ближайшее окно сегодня в 18:00',
+nav:[{id:'home',label:'Главная',icon:'home'},{id:'catalog',label:'Услуги',icon:'scissors'},{id:'bookings',label:'Записи',icon:'cal'},{id:'profile',label:'Профиль',icon:'user'}],
+top:'<div style="flex:1"><small class="mut">Ближайшее окно</small><br><b>сегодня в 16:30</b></div><button class="ib" data-push="Blade|Прошло 4 недели — пора освежить стрижку?"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>',
+home:[{type:'html',html:'<h1 class="h" style="font-size:40px;margin:6px 0 0">Стрижка<br>без ожидания</h1><p class="mut" style="margin:6px 0 0">Выберите барбера и время — кофе будет готов к приходу</p>'},
+ {type:'next',k:'как в прошлый раз',t:'Стрижка + борода · Артём',s:'4 недели назад',cta:'Повторить',open:'z1'},
+ {type:'people',title:'Барберы',items:[['А','Артём','фейд','4.9'],['Д','Денис','борода','5.0'],['М','Максим','классика','4.9'],['И','Илья','детские','4.8']]},
+ {type:'hcards',title:'Услуги',more:'catalog',ids:['z1','z2','z3','z7'],style:'top'},
+ {type:'promo',k:'отец и сын',t:'Две стрижки −20%',s:'по будням до 16:00',img:'img/7.jpg',push:'Blade|Акция «Отец и сын» действует по будням'},
+ {type:'list',title:'Домой',ids:['z5']}],
+items:[{id:'z1',t:'Мужская стрижка',s:'60 мин · мытьё и укладка',cat:'Стрижки',img:'img/1.jpg',price:1800,rating:4.9,n:1420,tags:['60 мин','Укладка'],desc:'Любая стрижка от классики до фейда.',badge:'Хит',opts:[['Артём · топ',400],['Любой барбер',0]],adds:[['Борода',800],['Камуфляж седины',600]]},{id:'z2',t:'Борода',s:'40 мин · опасная бритва',cat:'Борода',img:'img/2.jpg',price:1200,rating:4.9,n:860,tags:['Бритва','Горячее полотенце'],desc:'Форма бороды и бритьё опасной бритвой.'},{id:'z3',t:'Королевское бритьё',s:'45 мин · горячие полотенца',cat:'Борода',img:'img/3.jpg',price:1500,rating:5.0,n:320,tags:['45 мин','Уход'],desc:'Классическое бритьё с горячими полотенцами.'},{id:'z4',t:'Интерьер',s:'6 кресел · бар',cat:'Барбершоп',img:'img/4.jpg',price:0,rating:4.9,n:500,tags:['Кофе в подарок'],desc:'Приходите заранее — у нас приставка и кофе.'},{id:'z5',t:'Помада для укладки',s:'Матовая · 100 мл',cat:'Косметика',img:'img/5.jpg',price:1490,rating:4.8,n:210,tags:['Матовая','Сильная фиксация'],desc:'Та самая, которой укладывает барбер.'},{id:'z6',t:'Стрижка машинкой',s:'30 мин',cat:'Стрижки',img:'img/6.jpg',price:1000,rating:4.8,n:640,tags:['30 мин'],desc:'Быстро и ровно одной насадкой.'},{id:'z7',t:'Детская стрижка',s:'до 12 лет · 40 мин',cat:'Стрижки',img:'img/7.jpg',price:1200,rating:4.9,n:280,tags:['40 мин','Мультики'],desc:'Терпеливо и весело — с мультфильмами.'},{id:'z8',t:'Кофе',s:'Эспрессо в подарок',cat:'Барбершоп',img:'img/8.jpg',price:0,rating:4.9,n:900,tags:['Бесплатно'],desc:'Сварим к вашему приходу.'}],
+bookings:[{t:'Стрижка + борода',w:'сегодня 18:00 · Артём',st:'Подтверждено',img:'img/1.jpg',d:'14',m:'дек'},{t:'Мужская стрижка',w:'4 недели назад · Артём',st:'Завершено',done:true,img:'img/6.jpg'},{t:'Королевское бритьё',w:'перед свадьбой друга',st:'Завершено',done:true,img:'img/3.jpg'}],
+club:{since:'клиент с 2024',k:'Blade Card',level:'Regular',pts:'5 из 6 стрижек',next:'6-я в подарок',pct:83,note:'Каждая 6-я стрижка — бесплатно'},
+perks:[['scissors','Мой барбер','Здесь любимый барбер и его свободные окна','Артём'],['clock','Напомнить о стрижке','Здесь приложение напомнит через 4 недели','через 4 недели']],
+pushes:[['Blade','Прошло 4 недели — у Артёма есть окно завтра в 18:00']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

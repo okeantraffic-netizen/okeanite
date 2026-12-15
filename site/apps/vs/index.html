@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>VS — аренда мотоциклов</title>
+<meta name="claude:search" content="Telegram-приложение VS для аренды премиальных мотоциклов в Дубае: лента мотоциклов с фото, сторис-категории, свайп как в приложениях знакомств, избранное, чат с менеджером, бронь с датами и экипировкой, кабинет с рефералкой и код-паролем. Чёрный минимализм, тонкий шрифт, оранжевый акцент.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихая, дорогая, ночная — закрытый гараж для своих
+   IDEA: альбом мотоциклов как закрытый клуб — чёрный бархат, фото на всю карточку
+   PICTURE: сами мотоциклы на чёрном, сторис-кружки маршрутов сверху
+   COLOUR and TYPE: чистый чёрный, белый, оранжевый акцент #ff6a2b; Urbanist 100–400
+   LAYOUT: шапка, сторис, лента, нижняя панель; детали — шторкой снизу */
+:root{color-scheme:dark;--bg:#000;--card:#0f0f10;--line:#1e1e20;--ink:#fff;--mut:#8a8a8f;--acc:#ff6a2b;--ease:cubic-bezier(.2,.8,.2,1);--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:200 16px/1.45 Urbanist,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+b{font-weight:300}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#splash{position:fixed;inset:0;background:#000;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s,visibility .8s}
+#splash.out{opacity:0;visibility:hidden}
+.sp-logo{font-size:56px;font-weight:100;letter-spacing:.5em;margin-right:-.5em;animation:spread 1.6s var(--ease) both}
+.sp-line{height:1px;width:0;background:linear-gradient(90deg,transparent,var(--acc),transparent);animation:line 1.4s .3s ease forwards}
+.sp-sub{font-size:12px;color:var(--mut);letter-spacing:.32em;opacity:0;animation:fade 1s .7s forwards;text-transform:uppercase}
+@keyframes spread{from{letter-spacing:-.05em;opacity:0;filter:blur(8px)}}
+@keyframes line{to{width:170px}}@keyframes fade{to{opacity:1}}
+.app{display:flex;flex-direction:column;height:100%;max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + var(--top)) 18px 12px;border-bottom:1px solid var(--line)}
+.logo{font-weight:100;font-size:28px;letter-spacing:.5em}
+.logo span{background:linear-gradient(100deg,#fff 40%,#ffb38f 50%,#fff 60%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,60%{background-position:100% 0}100%{background-position:0 0}}
+.lang{display:flex;border:1px solid #333;border-radius:999px;padding:3px;position:relative}
+.lang::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:#fff;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.lang.en::before{transform:translateX(100%)}
+.lang button{position:relative;z-index:1;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:300;color:var(--mut);min-height:32px}
+.lang button.on{color:#000}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;position:relative;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.view{display:none;padding:14px 14px 24px}.view.on{display:block;animation:vin .5s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(12px)}}
+h2{font-size:22px;font-weight:100;letter-spacing:.02em;margin:4px 4px 14px}
+.k{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut);margin:0 4px 6px}
+</style>
+<div id="splash"><div class="sp-logo">VS</div><div class="sp-line"></div><div class="sp-sub">премиум мото · Dubai</div></div>
+<div class="app">
+<header><div class="logo"><span>VS</span></div><div class="lang" id="lang"><button class="on" data-l="ru">RU</button><button data-l="en">EN</button></div></header>
+<main id="main">
+
+<style>
+.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 16px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.st{flex:none;width:68px;text-align:center;font-size:12px;font-weight:300;color:#ccc}
+.st i{display:block;width:68px;height:68px;border-radius:50%;padding:2.5px;background:conic-gradient(var(--acc),#ffc29e,var(--acc));margin-bottom:6px}
+.st i img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #000;display:block}
+.st.seen i{background:#2a2a2c}
+.hero{position:relative;height:210px;border-radius:24px;overflow:hidden;margin-bottom:16px;background:#000}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero div{position:absolute;inset:auto 0 0 0;padding:16px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.hero small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#ffb38f}
+.hero b{display:block;font-size:24px;font-weight:200;margin-top:2px}
+.filt{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;scrollbar-width:none}
+.filt button{flex:none;padding:8px 15px;border-radius:999px;border:1px solid #2a2a2c;font-size:14px;font-weight:300;color:#bbb;min-height:40px}
+.filt button.on{background:#fff;color:#000;border-color:#fff}
+.feed{display:grid;gap:14px}
+.card{position:relative;border-radius:26px;overflow:hidden;background:#000;border:1px solid #161618;aspect-ratio:4/5;width:100%;text-align:left;display:block}
+.card img{position:absolute;inset:-6% 0 auto;width:100%;height:78%;object-fit:cover;object-position:center;transition:transform 1.2s var(--ease)}
+.card .no{position:absolute;right:18px;bottom:96px;font-size:64px;font-weight:100;color:#1c1c1e;letter-spacing:-.02em}
+.card:active img{transform:scale(1.03)}
+.card .ov{position:absolute;inset:auto 0 0 0;padding:18px;background:linear-gradient(transparent,#000 40%)}
+.card .nm{font-size:26px;font-weight:200;letter-spacing:.02em}
+.card .sb{font-size:13px;color:#bbb;margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pr{position:absolute;top:14px;left:14px;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;font-weight:300}
+.pr em{font-style:normal;color:var(--acc)}
+.lk{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;z-index:2}
+.lk svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.6;transition:.25s}
+.lk.on svg{fill:var(--acc);stroke:var(--acc);transform:scale(1.1)}
+.vip{display:flex;align-items:center;gap:12px;padding:16px;border-radius:22px;border:1px solid #2a2a2c;margin:16px 0;background:linear-gradient(120deg,rgba(255,106,43,.14),transparent)}
+.vip b{display:block;font-size:17px}.vip small{color:var(--mut);font-size:13px}
+.vip i{font-style:normal;font-size:22px}
+</style>
+<section class="view on" id="v-home">
+ <div class="stories" id="stories"></div>
+ <div class="hero"><img src="img/b9.jpg" alt=""><div><small data-t="week">новинка сезона</small><b data-t="route">Panigale V4 S — уже в гараже</b></div></div>
+ <div class="filt" id="filt"></div>
+ <div class="feed" id="feed"></div>
+ <button class="vip" id="vipBtn"><i>✦</i><span style="flex:1;text-align:left"><b data-t="vip">Закрытый гараж VS</b><small data-t="vips">лимитированные байки — по коду клуба</small></span>›</button>
+ <p class="k" style="margin-top:14px">Цены за сутки · страховка и экипировка включены · депозит от 3 000 AED</p>
+</section>
+
+<style>
+.swipe{position:relative;height:min(68vh,560px);margin:4px 0 16px}
+.sc{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:var(--card);touch-action:none;transition:transform .4s var(--ease),opacity .4s;will-change:transform}
+.sc{background:#000!important;border:1px solid #161618}.sc img{width:100%;height:62%;object-fit:cover;display:block;pointer-events:none;margin-top:6%}
+.sc .ov{position:absolute;inset:auto 0 0 0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.92) 55%)}
+.sc .nm{font-size:30px;font-weight:200}
+.stamp{position:absolute;top:28px;padding:6px 14px;border:2px solid;border-radius:10px;font-size:22px;font-weight:400;letter-spacing:.1em;opacity:0;z-index:2}
+.stamp.y{left:22px;color:var(--acc);transform:rotate(-12deg)}.stamp.n{right:22px;color:#fff;transform:rotate(12deg)}
+.acts{display:flex;justify-content:center;gap:22px}
+.acts button{width:64px;height:64px;border-radius:50%;border:1px solid #2a2a2c;display:grid;place-items:center;font-size:24px}
+.acts .y{background:var(--acc);border-color:var(--acc)}.acts .i{width:52px;height:52px;align-self:center;font-size:18px}
+</style>
+<section class="view" id="v-swipe">
+ <h2 data-t="swipe">Выбери свой байк</h2>
+ <div class="swipe" id="swipe"></div>
+ <div class="acts"><button id="sNo" aria-label="Пропустить">✕</button><button class="i" id="sInfo" aria-label="Подробнее">i</button><button class="y" id="sYes" aria-label="В избранное">♥</button></div>
+</section>
+
+<style>
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fg{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;text-align:left}
+.fg{background:#000;border:1px solid #161618}.fg img{width:100%;height:70%;object-fit:cover;margin-top:6%}
+.fg span{position:absolute;inset:auto 0 0 0;padding:10px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:15px}
+.empty{text-align:center;color:var(--mut);padding:60px 20px}
+</style>
+<section class="view" id="v-favs"><h2 data-t="favs">Избранное</h2><div class="fgrid" id="favs"></div></section>
+
+<style>
+.mgr{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:var(--card);margin-bottom:14px}
+.mgr i{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#ffc29e);display:grid;place-items:center;font-style:normal;font-weight:400;color:#000}
+.mgr small{display:block;color:#5be38f;font-size:12px}
+.msgs{display:flex;flex-direction:column;gap:8px;min-height:300px}
+.m{max-width:80%;padding:10px 13px;border-radius:18px 18px 18px 6px;background:#161618;font-size:15px;font-weight:300}
+.m.me{align-self:flex-end;background:#fff;color:#000;border-radius:18px 18px 6px 18px}
+.m small{display:block;font-size:11px;opacity:.5;margin-top:3px}
+.compose{display:flex;gap:8px;margin-top:14px}
+.compose input{flex:1;min-height:48px;border-radius:24px;border:1px solid #2a2a2c;background:#0c0c0d;color:#fff;font:300 16px Urbanist,sans-serif;padding:0 18px}
+.compose button{width:48px;height:48px;border-radius:50%;background:var(--acc);font-size:18px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.quick button{padding:8px 12px;border-radius:999px;border:1px solid #2a2a2c;font-size:13px;color:#ccc}
+</style>
+<section class="view" id="v-msgs">
+ <div class="mgr"><i>A</i><span style="flex:1"><b>Алекс · VS garage</b><small>● онлайн · отвечает за 2 минуты</small></span></div>
+ <div class="msgs" id="msgs"></div>
+ <div class="quick" id="quick"><button>Доставка в отель?</button><button>Нужна экипировка</button><button>Какие права нужны?</button></div>
+ <form class="compose" id="compose"><input id="msgIn" placeholder="Сообщение" autocomplete="off"><button aria-label="Отправить">↑</button></form>
+</section>
+
+<style>
+.prof{display:flex;align-items:center;gap:14px;padding:18px;border-radius:24px;background:var(--card);margin-bottom:12px}
+.prof i{width:58px;height:58px;border-radius:50%;border:1px solid #333;display:grid;place-items:center;font-style:normal;font-size:22px}
+.lvl{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--acc);color:#000;font-weight:400}
+.blk{padding:16px;border-radius:22px;background:var(--card);margin-bottom:12px}
+.blk h3{font-size:16px;font-weight:300;margin:0 0 10px;letter-spacing:.04em}
+.bk{display:flex;gap:12px;align-items:center;padding:8px 0}
+.bk img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.bk small{display:block;color:var(--mut);font-size:13px}
+.ref{display:flex;gap:8px;align-items:center;border:1px dashed #333;border-radius:14px;padding:6px 6px 6px 12px;margin-top:10px}
+.ref code{flex:1;font:300 14px Urbanist;color:#bbb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ref button{padding:9px 14px;border-radius:10px;background:#fff;color:#000;font-weight:400;font-size:14px}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.row:last-child{border:0}.row span{flex:1}
+.sw{width:46px;height:28px;border-radius:99px;background:#222;position:relative;flex:none;transition:.25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#777;transition:.25s}
+.on>.sw,.sw.on{background:var(--acc)}.on>.sw::after,.sw.on::after{transform:translateX(18px);background:#fff}
+</style>
+<section class="view" id="v-cab">
+ <div class="prof"><i>А</i><span style="flex:1"><b style="font-size:19px">Анна</b><small style="display:block;color:var(--mut)">клуб VS с 2026</small></span><span class="lvl">Black</span></div>
+ <div class="blk"><h3 data-t="trips">Мои аренды</h3><div id="trips"></div></div>
+ <div class="blk"><h3 data-t="refh">Пригласи друга — −10% вам обоим</h3><div style="display:flex;gap:18px"><div><b style="font-size:30px;font-weight:100">3</b><small style="display:block;color:var(--mut)">друга</small></div><div><b style="font-size:30px;font-weight:100">−10%</b><small style="display:block;color:var(--mut)">на след. аренду</small></div></div><div class="ref"><code>t.me/vs_garage_bot?start=ref_anna</code><button id="copyRef">Копировать</button></div></div>
+ <div class="blk" style="padding:4px 16px"><button class="row" id="passRow"><span>Вход по код-паролю<small style="display:block;color:var(--mut);font-size:13px">4 цифры — никто не увидит ваш гараж</small></span><i class="sw"></i></button><button class="row on" data-tog><span>Пуши о новых байках</span><i class="sw"></i></button><button class="row on" data-tog><span>Напоминание о возврате</span><i class="sw"></i></button></div>
+</section>
+</main>
+
+<style>
+nav{display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(10px + var(--bot));border-top:1px solid var(--line);background:#000}
+nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:300;color:var(--mut);min-height:50px;justify-content:center;position:relative}
+nav button.on{color:#fff}
+nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+nav button.on::after{content:"";position:absolute;top:-8px;width:20px;height:2px;background:var(--acc);border-radius:2px}
+.badge{position:absolute;top:2px;right:calc(50% - 20px);min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#000;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px;font-style:normal}
+</style>
+<nav id="nav">
+ <button class="on" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span data-t="n1">Гараж</span></button>
+ <button data-v="swipe"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 9l6 6M15 9l-6 6" opacity=".0"/></svg><span data-t="n2">Свайп</span></button>
+ <button data-v="favs"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg><span data-t="n3">Избранное</span><i class="badge" id="favN" hidden>0</i></button>
+ <button data-v="msgs"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4z"/></svg><span data-t="n4">Чат</span><i class="badge">1</i></button>
+ <button data-v="cab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span data-t="n5">Кабинет</span></button>
+</nav>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.65)}
+.sheet.on{display:flex;animation:fd .25s}
+@keyframes fd{from{opacity:0}}
+.sh{width:min(560px,100%);max-height:92dvh;overflow:auto;background:#0b0b0c;border-radius:28px 28px 0 0;animation:up .45s var(--ease);scrollbar-width:none}
+@keyframes up{from{transform:translateY(100%)}}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal{background:#000}.gal img{flex:none;width:100%;aspect-ratio:16/10;object-fit:cover;scroll-snap-align:start}
+.shb{padding:18px 18px calc(24px + var(--bot))}
+.shb h1{font-size:32px;font-weight:100;margin:0}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.spec div{padding:12px;border-radius:16px;background:#141416;text-align:center}
+.spec b{display:block;font-size:20px;font-weight:200}.spec small{font-size:11.5px;color:var(--mut)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.tiers button{padding:12px 6px;border-radius:16px;border:1px solid #2a2a2c;text-align:center}
+.tiers button.on{border-color:var(--acc);background:rgba(255,106,43,.1)}
+.tiers b{display:block;font-size:19px;font-weight:300}.tiers small{font-size:11.5px;color:var(--mut)}
+.x{position:absolute;margin:12px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.6);font-size:18px;z-index:2}
+.cta{width:100%;min-height:56px;border-radius:18px;background:var(--acc);color:#000;font-size:17px;font-weight:400;margin-top:8px}
+.toast{position:fixed;left:50%;top:calc(12px + var(--top));transform:translate(-50%,-140%);width:min(380px,calc(100% - 24px));display:flex;gap:10px;padding:12px 14px;border-radius:18px;background:rgba(30,30,32,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);z-index:40;transition:transform .5s cubic-bezier(.2,.9,.3,1.15)}
+.toast.on{transform:translate(-50%,0)}
+.toast i{width:30px;height:30px;flex:none;border-radius:9px;background:var(--acc);color:#000;display:grid;place-items:center;font-style:normal;font-weight:600}
+.toast small{display:block;color:#bbb;font-size:13px}
+.lock{position:fixed;inset:0;z-index:60;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.lock.on{display:flex}
+.dots{display:flex;gap:14px}.dots i{width:14px;height:14px;border-radius:50%;border:1px solid #555}.dots i.f{background:#fff;border-color:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
+.pad button{height:72px;border-radius:50%;background:#141416;font-size:26px;font-weight:200}
+</style>
+<div class="sheet" id="sheet"><div class="sh" id="sh"></div></div>
+<div class="toast" id="toast"><i>VS</i><div><b id="tT"></b><small id="tX"></small></div></div>
+<div class="lock" id="lock"><div class="logo"><span>VS</span></div><div style="color:var(--mut);font-size:14px">Введите код клуба</div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><div class="pad" id="pad"></div><div style="color:var(--mut);font-size:12px">демо: любой код</div></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BIKES = [
+ {id:1,n:'Ducati Panigale V4 S',t:'Sport',img:'img/b9.jpg',sub:'супербайк · 1103 см³ · 215 л.с.',sp:[['1103','см³'],['215','л.с.'],['191','кг'],['850','сиденье, мм'],['ABS','электроподвеска Öhlins'],['4','режима']],p:[950, 820, 690],g:['img/r1.jpg','img/r3.jpg']},
+ {id:2,n:'BMW S 1000 RR',t:'Sport',img:'img/b12.jpg',sub:'супербайк · 999 см³ · 210 л.с.',sp:[['999','см³'],['210','л.с.'],['197','кг'],['824','сиденье, мм'],['ABS Pro','лаунч-контроль'],['4','режима']],p:[850, 740, 620],g:['img/r6.jpg','img/r11.jpg']},
+ {id:3,n:'Yamaha YZF-R1',t:'Sport',img:'img/b1.jpg',sub:'супербайк · 998 см³ · 200 л.с.',sp:[['998','см³'],['200','л.с.'],['201','кг'],['855','сиденье, мм'],['ABS','квикшифтер'],['4','режима']],p:[750, 650, 540],g:['img/r9.jpg','img/r15.jpg']},
+ {id:4,n:'Kawasaki Ninja ZX-10R',t:'Sport',img:'img/b2.jpg',sub:'супербайк · 998 см³ · 203 л.с.',sp:[['998','см³'],['203','л.с.'],['207','кг'],['835','сиденье, мм'],['ABS','трекшн-контроль'],['4','режима']],p:[700, 610, 510],g:['img/r12.jpg','img/r14.jpg']},
+ {id:5,n:'BMW R 1250 GS Adventure',t:'Touring',img:'img/b5.jpg',sub:'эндуро-турер · 1254 см³ · 136 л.с. · кофры',sp:[['1254','см³'],['136','л.с.'],['268','кг'],['890','сиденье, мм'],['ABS Pro','кофры и подогрев'],['5','режима']],p:[650, 560, 450],g:['img/r2.jpg','img/r5.jpg']},
+ {id:6,n:'Harley-Davidson Fat Boy 114',t:'Cruiser',img:'img/b6.jpg',sub:'круизер · 1868 см³ · 94 л.с.',sp:[['1868','см³'],['94','л.с.'],['317','кг'],['675','сиденье, мм'],['ABS','круиз-контроль'],['3','режима']],p:[700, 600, 490],g:['img/r4.jpg','img/r7.jpg']},
+ {id:7,n:'Yamaha MT-09',t:'Naked',img:'img/b7.jpg',sub:'нейкед · 890 см³ · 119 л.с.',sp:[['890','см³'],['119','л.с.'],['189','кг'],['825','сиденье, мм'],['ABS','квикшифтер'],['3','режима']],p:[450, 390, 320],g:['img/r8.jpg','img/r10.jpg']},
+ {id:8,n:'Yamaha TMAX 560',t:'Scooter',img:'img/b8.jpg',sub:'макси-скутер · 562 см³ · 48 л.с. · багажник под сиденьем',sp:[['562','см³'],['48','л.с.'],['220','кг'],['800','сиденье, мм'],['ABS','Keyless и подогрев'],['2','режима']],p:[300, 260, 210],g:['img/r13.jpg','img/r16.jpg']},
+ {id:9,n:'Triumph Thruxton RS',t:'Retro',img:'img/b10.jpg',sub:'кафе-рейсер · 1200 см³ · 105 л.с.',sp:[['1200','см³'],['105','л.с.'],['197','кг'],['810','сиденье, мм'],['ABS','трекшн-контроль'],['3','режима']],p:[500, 430, 350],g:['img/r3.jpg','img/r6.jpg']},
+ {id:10,n:'Triumph Scrambler 1200 X',t:'Retro',img:'img/b11.jpg',sub:'скрэмблер · 1200 см³ · 89 л.с. · асфальт и пустыня',sp:[['1200','см³'],['89','л.с.'],['228','кг'],['820','сиденье, мм'],['ABS','режим Off-road'],['4','режима']],p:[480, 410, 340],g:['img/r5.jpg','img/r11.jpg']},
+ {id:11,n:'Aprilia RSV4 Factory',t:'Sport',img:'img/b3.jpg',sub:'супербайк · 1099 см³ · 217 л.с.',sp:[['1099','см³'],['217','л.с.'],['202','кг'],['851','сиденье, мм'],['ABS','полуактивная подвеска'],['6','режима']],p:[880, 760, 640],g:['img/r14.jpg','img/r1.jpg']},
+ {id:12,n:'Honda CBR1000RR-R Fireblade SP',t:'Sport',img:'img/b4.jpg',sub:'супербайк · 1000 см³ · 217 л.с.',sp:[['1000','см³'],['217','л.с.'],['201','кг'],['830','сиденье, мм'],['ABS','Öhlins Smart EC'],['3','режима']],p:[820, 710, 590],g:['img/r15.jpg','img/r9.jpg']}
+];
+const ROUTES = [['Закат','img/r1.jpg'],['Пальмы','img/r2.jpg'],['Ночь','img/r3.jpg'],['Рассвет','img/r4.jpg'],['Серпантин','img/r9.jpg'],['Марина','img/r15.jpg']];
+const L = {en:{week:'new this season',route:'Panigale V4 S — now in the garage',vip:'VS private garage',vips:'limited bikes — by club code',swipe:'Pick your bike',favs:'Favourites',trips:'My rentals',refh:'Invite a friend — 10% off for both',n1:'Garage',n2:'Swipe',n3:'Saved',n4:'Chat',n5:'Profile'}};
+const RU = {}; document.querySelectorAll('[data-t]').forEach(e=>RU[e.dataset.t]=e.textContent);
+let liked = new Set([2,5]), si = 0, cat = 'Все';
+const fmt = n => n.toLocaleString('ru-RU').replace(/\s/g,' ') + ' AED';
+function toast(t, x){ $('#tT').textContent = t; $('#tX').textContent = x; const e = $('#toast'); e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(()=>e.classList.remove('on'), 3400); }
+const heart = '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>';
+function renderHome(){
+ $('#stories').innerHTML = ROUTES.map((r,i)=>`<button class="st ${i>3?'seen':''}" data-story="${i}"><i><img src="${r[1]}" alt=""></i>${esc(r[0])}</button>`).join('');
+ const cats = ['Все','Sport','Touring','Cruiser','Naked','Retro','Scooter'];
+ $('#filt').innerHTML = cats.map(c=>`<button class="${c===cat?'on':''}" data-cat="${c}">${c}</button>`).join('');
+ $('#feed').innerHTML = BIKES.filter(b=>cat==='Все'||b.t===cat).map(b=>`<button class="card" data-open="${b.id}"><img src="${b.img}" alt="${esc(b.n)}"><span class="no">${String(b.id).padStart(2,'0')}</span><span class="pr">от <em>${fmt(b.p[2])}</em> / день</span><span class="lk ${liked.has(b.id)?'on':''}" data-like="${b.id}" role="button" aria-label="В избранное">${heart}</span><span class="ov"><div class="nm">${esc(b.n)}</div><div class="sb">${esc(b.sub)}</div><div class="chips"><span>${b.sp[1][0]} л.с.</span><span>${b.sp[0][0]} см³</span><span>${esc(b.sp[4][1])}</span><span>доставка 24/7</span></div></span></button>`).join('');
+}
+function renderSwipe(){
+ const b = BIKES[si % BIKES.length];
+ $('#swipe').innerHTML = `<div class="sc" id="sc"><img src="${b.img}" alt=""><span class="stamp y" id="stY">ХОЧУ</span><span class="stamp n" id="stN">ДАЛЬШЕ</span><div class="ov"><div class="nm">${esc(b.n)}</div><div class="sb" style="color:#bbb">${esc(b.sub)}</div><div class="chips"><span>от ${fmt(b.p[2])}</span><span>${b.sp[2][0]} кг</span><span>${esc(b.sp[4][1])}</span></div></div></div>`;
+ const c = $('#sc'); let x0 = null, dx = 0;
+ c.addEventListener('pointerdown', e => { x0 = e.clientX; c.style.transition = 'none'; c.setPointerCapture(e.pointerId); });
+ c.addEventListener('pointermove', e => { if (x0 === null) return; dx = e.clientX - x0; c.style.transform = `translateX(${dx}px) rotate(${dx/18}deg)`; $('#stY').style.opacity = Math.max(0, dx/90); $('#stN').style.opacity = Math.max(0, -dx/90); });
+ c.addEventListener('pointerup', () => { c.style.transition = ''; if (Math.abs(dx) > 90) swipe(dx > 0); else { c.style.transform = ''; $('#stY').style.opacity = 0; $('#stN').style.opacity = 0; } x0 = null; dx = 0; });
+}
+function swipe(yes){
+ const b = BIKES[si % BIKES.length], c = $('#sc');
+ c.style.transform = `translateX(${yes?520:-520}px) rotate(${yes?24:-24}deg)`; c.style.opacity = 0;
+ if (yes){ liked.add(b.id); updFav(); toast('В избранном ♥', b.n + ' — менеджер подскажет свободные даты'); }
+ setTimeout(()=>{ si++; renderSwipe(); }, 320);
+}
+function updFav(){ const n = liked.size; $('#favN').textContent = n; $('#favN').hidden = !n;
+ $('#favs').innerHTML = n ? BIKES.filter(b=>liked.has(b.id)).map(b=>`<button class="fg" data-open="${b.id}"><img src="${b.img}" alt=""><span>${esc(b.n)}</span></button>`).join('') : '<div class="empty" style="grid-column:1/-1">Свайпните вправо — байк появится здесь</div>'; }
+function openBike(id){
+ const b = BIKES.find(x=>x.id===+id);
+ $('#sh').innerHTML = `<button class="x" data-close>✕</button><div class="gal"><img src="${b.img}" alt="">${b.g.map(x=>`<img src="${x}" alt="">`).join('')}</div><div class="shb"><div class="k" style="margin:0 0 4px">${esc(b.t)} · VS garage</div><h1>${esc(b.n)}</h1><div style="color:var(--mut)">${esc(b.sub)}</div>
+ <div class="spec">${b.sp.map(s=>`<div><b>${esc(s[0])}</b><small>${esc(s[1])}</small></div>`).join('')}</div>
+ <div class="tiers" id="tiers">${[['1 день',b.p[0]],['от 7 дней',b.p[1]],['от 30 дней',b.p[2]]].map((t,i)=>`<button class="${i===1?'on':''}" data-tier><b>${fmt(t[1])}</b><small>${t[0]}</small></button>`).join('')}</div>
+ <div class="blk" style="padding:4px 16px;margin:0">${[['Шлем и экипировка','бесплатно',1],['Доставка в отель','24/7 по городу',1],['Экшн-камера','+30 AED / день',0],['Полная страховка','без франшизы',1]].map(x=>`<button class="row ${x[2]?'on':''}" data-tog><span>${x[0]}<small style="display:block;color:var(--mut);font-size:13px">${x[1]}</small></span><i class="sw"></i></button>`).join('')}</div>
+ <button class="cta" data-book="${b.id}">Забронировать</button><button class="cta" style="background:transparent;color:#fff;border:1px solid #2a2a2c" data-v="msgs" data-close>Спросить менеджера</button></div>`;
+ $('#sheet').classList.add('on');
+}
+function go(v){ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on', x.id==='v-'+v)); document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('on', n.dataset.v===v)); $('#main').scrollTop = 0; }
+const MSG = [['','Привет! Я Алекс из VS garage 🖤 Помогу выбрать байк и даты.','12:01'],['me','Хочу BMW R 1250 GS на неделю с 14 января','12:03'],['','Свободен ✓ Привезём в отель в 10:00. Шлем и экипировка — бесплатно.','12:04']];
+function renderMsgs(){ $('#msgs').innerHTML = MSG.map(m=>`<div class="m ${m[0]}">${esc(m[1])}<small>${m[2]}</small></div>`).join(''); }
+function renderCab(){ $('#trips').innerHTML = [[5,'BMW R 1250 GS Adventure','14–21 января · активна'],[9,'Ducati Panigale V4 S','ноябрь · 3 дня']].map(t=>`<div class="bk"><img src="img/b${t[0]}.jpg" alt=""><span style="flex:1"><b>${t[1]}</b><small>${t[2]}</small></span><span style="color:var(--acc)">›</span></div>`).join(''); }
+$('#pad').innerHTML = [1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('');
+let code = '';
+document.addEventListener('click', e => {
+ const t = e.target.closest('button,[data-like]'); if (!t) { if (e.target.id === 'sheet') $('#sheet').classList.remove('on'); return; }
+ if (t.dataset.like){ e.stopPropagation(); const id = +t.dataset.like; liked.has(id) ? liked.delete(id) : liked.add(id); t.classList.toggle('on'); updFav(); if (liked.has(id)) toast('В избранном ♥', 'Пришлём пуш, когда байк освободится'); return; }
+ if (t.dataset.v){ go(t.dataset.v); }
+ if ('close' in t.dataset){ $('#sheet').classList.remove('on'); }
+ if (t.dataset.open){ openBike(t.dataset.open); return; }
+ if (t.dataset.cat){ cat = t.dataset.cat; renderHome(); return; }
+ if (t.dataset.story){ toast('Маршрут: ' + ROUTES[+t.dataset.story][0], 'Точки, время в пути и где выпить кофе'); t.classList.add('seen'); return; }
+ if ('tier' in t.dataset){ t.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===t)); return; }
+ if ('tog' in t.dataset){ t.classList.toggle('on'); return; }
+ if (t.dataset.book){ const b = BIKES.find(x=>x.id===+t.dataset.book); $('#sheet').classList.remove('on'); toast('Бронь подтверждена 🏍', b.n + ' — доставим в отель завтра в 10:00'); return; }
+ if (t.id === 'sNo') swipe(false); if (t.id === 'sYes') swipe(true); if (t.id === 'sInfo') openBike(BIKES[si % BIKES.length].id);
+ if (t.id === 'vipBtn' || t.id === 'passRow'){ if (t.id === 'passRow') t.classList.toggle('on'); code = ''; drawDots(); $('#lock').classList.add('on'); return; }
+ if (t.dataset.k !== undefined){ code = t.dataset.k === '⌫' ? code.slice(0,-1) : (code + t.dataset.k).slice(0,4); drawDots(); if (code.length === 4) setTimeout(()=>{ $('#lock').classList.remove('on'); toast('Добро пожаловать в закрытый гараж ✦', '2 лимитированных байка доступны только клубу'); }, 250); return; }
+ if (t.id === 'copyRef'){ try { navigator.clipboard.writeText('t.me/vs_garage_bot?start=ref_anna'); } catch {} t.textContent = 'Скопировано'; return; }
+ if (t.closest('#quick')){ MSG.push(['me', t.textContent, 'сейчас']); MSG.push(['', 'Конечно! Уже отвечаю 🖤', 'сейчас']); renderMsgs(); return; }
+ if (t.dataset.l){ document.querySelectorAll('#lang button').forEach(x=>x.classList.toggle('on', x===t)); $('#lang').classList.toggle('en', t.dataset.l==='en'); document.querySelectorAll('[data-t]').forEach(el=>{ el.textContent = t.dataset.l==='en' ? (L.en[el.dataset.t]||RU[el.dataset.t]) : RU[el.dataset.t]; }); return; }
+});
+function drawDots(){ document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('f', i < code.length)); }
+$('#compose').addEventListener('submit', e => { e.preventDefault(); const v = $('#msgIn').value.trim(); if (!v) return; MSG.push(['me', v, 'сейчас']); $('#msgIn').value = ''; renderMsgs(); setTimeout(()=>{ MSG.push(['', 'Принял! Проверю и вернусь через минуту 🖤', 'сейчас']); renderMsgs(); }, 700); });
+renderHome(); renderSwipe(); updFav(); renderMsgs(); renderCab();
+setTimeout(()=>$('#splash').classList.add('out'), 1700);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Nest — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f5f5f3;--surface:#ebebe7;--surface2:#ddddd7;--ink:#141414;--mut:#6c6c66;--acc:#141414;--on:#fff;--r:24px;--rs:16px;--fh:Outfit,sans-serif;--fb:Outfit,sans-serif;--hw:500;--hls:-.03em;--clubbg:linear-gradient(135deg,#3a3a36,#141414);--promobg:#141414;--promoink:#fff;--mapbg:#e9ebe6;--mapsea:#d5dde0}
+#sp .lg{font-size:48px;font-weight:300}.c .im{aspect-ratio:4/3}.c{width:240px}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Nest',logo:'nest',tagline:'квартиры в новостройках · Москва',pushIcon:'N',cur:'₽',rate:1,mode:'slots',dayLbl:'День',slotLbl:'Время просмотра',slots:['10:00','11:30','13:00','15:00','17:00','19:00'],card:'wide',catStyle:'cards',catTitle:'Квартиры',catWord:'объектов',
+place:'офис продаж Nest, Пресненская наб., 8',okTitle:'Просмотр назначен',okWhat:'Объект',okBtn:'Мои просмотры',bkTitle:'Просмотры',payLater:'бесплатно',optLbl:'Формат',addLbl:'Добавить',
+bookPush:'Ждём на просмотре: {t}. Менеджер Анна встретит у входа',likeMsg:'Добавили в избранное — сообщим о снижении цены',personMsg:'Менеджер Анна ответит в чате за 5 минут',
+nav:[{id:'home',label:'Поиск',icon:'search'},{id:'catalog',label:'Квартиры',icon:'villa'},{id:'bookings',label:'Просмотры',icon:'cal'},{id:'profile',label:'Профиль',icon:'user'}],
+top:'<div style="flex:1"><small class="mut">Ищем</small><br><b>2 комнаты · до 25 млн ▾</b></div><button class="ib" data-push="Nest|Квартира из избранного подешевела на 600 000 ₽"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>',
+home:[{type:'html',html:'<h1 class="h" style="font-size:40px;margin:6px 0 0">Дом, в который<br>хочется вернуться</h1><p class="mut" style="margin:6px 0 0">Подбор, онлайн-просмотр и ипотека — в одном окне</p>'},
+ {type:'hero',img:'img/5.jpg',k:'пентхаус',t:'Терраса с видом',s:'186 м² · 2 уровня · сдача 2027',cta:'Смотреть',open:'e5'},
+ {type:'chips',items:['Все','Студии','1 комната','2 комнаты','Пентхаусы']},
+ {type:'hcards',title:'Подобрали для вас',more:'catalog',ids:['e1','e2','e3','e8'],style:'wide'},
+ {type:'promo',k:'ипотека',t:'Расчёт за 1 минуту',s:'ставка и платёж прямо в карточке квартиры',img:'img/7.jpg',push:'Nest|Пришлём одобрение от 3 банков в течение дня'},
+ {type:'map',title:'Объекты на карте',pins:[['Пресня · 12',30,40,'e1'],['Хамовники · 6',60,55,'e2'],['Сити · 4',45,80,'e5']]}],
+items:[{id:'e1',t:'2-комнатная, 64 м²',s:'Пресня · 14 этаж · вид на город',cat:'2 комнаты',img:'img/1.jpg',price:24900000,rating:4.9,n:48,tags:['64 м²','14 этаж','Отделка'],desc:'Панорамные окна, кухня-гостиная 24 м², сдача в 2026.',badge:'Хит',opts:[['Онлайн-просмотр',0],['Просмотр в офисе',0]]},{id:'e2',t:'1-комнатная, 42 м²',s:'Хамовники · 6 этаж',cat:'1 комната',img:'img/2.jpg',price:16500000,rating:4.8,n:36,tags:['42 м²','Тихий двор'],desc:'Спальня с гардеробной и окна во двор.',opts:[['Онлайн-просмотр',0],['Просмотр в офисе',0]]},{id:'e3',t:'Кухня-гостиная',s:'Евро-3 · 78 м²',cat:'2 комнаты',img:'img/3.jpg',price:29900000,rating:4.9,n:22,tags:['78 м²','Остров'],desc:'Большая кухня с островом для семьи.'},{id:'e4',t:'Клубный дом',s:'Хамовники · 6 этажей',cat:'Дома',img:'img/4.jpg',price:0,rating:4.9,n:60,tags:['24 квартиры','Консьерж'],desc:'Камерный дом без лишних соседей.'},{id:'e5',t:'Пентхаус с террасой',s:'186 м² · 2 уровня',cat:'Пентхаусы',img:'img/5.jpg',price:98000000,rating:5.0,n:12,tags:['186 м²','Терраса 60 м²'],desc:'Вид на реку и город с террасы.',badge:'Эксклюзив'},{id:'e6',t:'Ванная с мрамором',s:'Отделка Premium',cat:'Отделка',img:'img/6.jpg',price:0,rating:4.9,n:40,tags:['Мрамор'],desc:'Отделка под ключ — заезжайте сразу.'},{id:'e7',t:'Ключи в день сделки',s:'Электронная регистрация',cat:'Сервис',img:'img/7.jpg',price:0,rating:4.9,n:300,tags:['Онлайн'],desc:'Сделка и регистрация без визита в МФЦ.'},{id:'e8',t:'Студия, 28 м²',s:'Сити · 32 этаж',cat:'Студии',img:'img/8.jpg',price:11900000,rating:4.8,n:54,tags:['28 м²','Для сдачи'],desc:'Студия с рабочим местом — удобно сдавать.',badge:'−600 тыс',old:12500000}],
+bookings:[{t:'2-комнатная, 64 м²',w:'суббота 13:00 · менеджер Анна',st:'Подтверждено',img:'img/1.jpg',d:'16',m:'дек'},{t:'Студия, 28 м²',w:'онлайн-просмотр в ноябре',st:'Завершено',done:true,img:'img/8.jpg'},{t:'Пентхаус',w:'в октябре',st:'В избранном',done:true,img:'img/5.jpg'}],
+club:{since:'клиент с 2025',k:'Nest Select',level:'Покупатель',pts:'одобрено 3 банками',next:'ставка от 6%',pct:60,note:'Персональный менеджер и подбор за 24 часа'},
+perks:[['doc','Документы','Здесь хранятся договор, планировки и выписки','4 файла'],['chat','Мой менеджер','Здесь чат с менеджером Анной','онлайн']],
+pushes:[['Nest','Квартира из избранного подешевела на 600 000 ₽']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

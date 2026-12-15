@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Skin Lab — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f4f6f2;--surface:#e9eee6;--surface2:#d9e1d4;--ink:#1f2a24;--mut:#59675d;--line:rgba(31,42,36,.1);--acc:#4d6b57;--on:#fff;--r:24px;--rs:16px;--fh:Fraunces,serif;--fb:Manrope,sans-serif;--hw:400;--hls:-.01em;--navbg:rgba(244,246,242,.94);--clubbg:linear-gradient(135deg,#4d6b57,#2f4436);--nextbg:#fff;--promobg:#d9e1d4;--promoink:#1f2a24}
+#sp .lg{font-size:42px}
+.row{background:#fff;padding:10px}
+.pp{background:#fff}.pp i{background:var(--surface2);color:var(--acc);font-family:var(--fh)}
+.next{box-shadow:0 8px 24px rgba(31,42,36,.07)}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Skin Lab',logo:'Skin Lab',tagline:'клиника эстетики · Лиссабон',pushIcon:'SL',cur:'€',rate:1/38,mode:'slots',dayLbl:'Дата',slotLbl:'Свободное время',slots:['09:30','10:30','12:00','13:30','15:00','16:30','18:00'],card:'top',catStyle:'list',catTitle:'Процедуры',catWord:'процедур',navStyle:'float',
+place:'Skin Lab, Шиаду',okTitle:'Вы записаны',okWhat:'Процедура',okBtn:'Мои визиты',bkTitle:'Визиты',payLater:'оплата в клинике',optLbl:'Специалист',addLbl:'Добавить',routeLabel:'Подготовка',routeMsg:'Здесь будет памятка: как подготовиться к процедуре',
+bookPush:'Напоминаем: {t}. За день не загорать ☀️',likeMsg:'Сохранили в избранное',personMsg:'Ближайшая консультация — завтра в 10:30',
+nav:[{id:'home',label:'Главная',icon:'home'},{id:'catalog',label:'Процедуры',icon:'drop'},{id:'bookings',label:'Визиты',icon:'cal'},{id:'profile',label:'Карта',icon:'user'}],
+top:'<div class="who"><small>Доброе утро,</small><b>Анна</b></div><button class="ib" data-push="Skin Lab|Анализ кожи готов — откройте в разделе «Карта»"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>',
+home:[{type:'next',title:'Следующий визит'},
+ {type:'hero',img:'img/1.jpg',k:'курс процедур',t:'Сияние за 4 визита',s:'Пилинг + биоревитализация, прогресс в приложении',cta:'Подробнее',open:'s2'},
+ {type:'chips',items:['Все','Уход','Инъекции','Тело']},
+ {type:'list',title:'Популярные процедуры',more:'catalog',ids:['s5','s1','s2','s6']},
+ {type:'people',title:'Врачи',items:[['ОК','Д-р Оксана','дерматолог','5.0'],['ИЛ','Д-р Ирина','косметолог','4.9'],['НТ','Натали','массажист','4.9']]},
+ {type:'promo',k:'первый визит',t:'Анализ кожи в подарок',s:'аппаратная диагностика и план ухода',img:'img/2.jpg',push:'Skin Lab|Подарок добавится к первой записи'},
+ {type:'html',html:'<p class="mut" style="font-size:12px;text-align:center;margin:4px 0 0">Имеются противопоказания. Необходима консультация специалиста.</p>'}],
+items:[
+ {id:'s1',t:'Чистка и уход',s:'60 мин · ультразвук + маска',cat:'Уход',img:'img/4.jpg',price:2200,rating:4.9,n:280,tags:['60 мин','Без восстановления'],desc:'Комбинированная чистка, альгинатная маска и уход по типу кожи.',opts:[['Д-р Ирина',0],['Любой специалист',0]],adds:[['LED-терапия',600]]},
+ {id:'s2',t:'Курс «Сияние»',s:'4 визита · пилинг + биоревитализация',cat:'Инъекции',img:'img/1.jpg',price:14500,rating:5.0,n:96,badge:'Курс',tags:['4 визита','Прогресс в приложении'],desc:'Курс для ровного тона и увлажнения. Фото «до/после» сохраняются в вашей карте.',opts:[['Д-р Оксана',0]]},
+ {id:'s3',t:'Сыворотки домой',s:'Подбор по анализу кожи',cat:'Уход',img:'img/6.jpg',price:1900,from:true,rating:4.8,n:140,tags:['Доставка'],desc:'Подберём домашний уход и привезём с курьером.'},
+ {id:'s4',t:'Массаж тела',s:'75 мин · лимфодренаж',cat:'Тело',img:'img/3.jpg',price:2600,rating:4.9,n:110,tags:['75 мин'],desc:'Лимфодренажный массаж с тёплыми маслами.',opts:[['Натали',0]]},{id:'s5',t:'Диагностика кожи',s:'30 мин · аппаратный анализ',cat:'Уход',img:'img/5.jpg',price:2280,rating:4.95,n:140,badge:'Начните с этого',tags:['30 мин','Отчёт в приложении'],desc:'Аппарат покажет увлажнённость, поры и пигмент — отчёт придёт в приложение.'},
+ {id:'s6',t:'Лимфодренаж и обёртывание',s:'90 мин · тело',cat:'Тело',img:'img/7.jpg',price:3610,rating:4.9,n:96,tags:['90 мин','Тёплые полотенца'],desc:'Лёгкость в теле после первого визита.'},
+ {id:'s7',t:'Первая консультация',s:'40 мин · план ухода',cat:'Консультации',img:'img/8.jpg',price:1520,rating:5.0,n:210,tags:['40 мин','План на месяц'],desc:'Врач составит личный план ухода и подберёт процедуры.'}],
+bookings:[{t:'Консультация дерматолога',w:'14 дек, 10:30 · Д-р Оксана',st:'Подтверждено',img:'img/4.jpg',d:'14',m:'дек'},{t:'Курс «Сияние» · визит 2',w:'21 дек, 11:00 · Д-р Ирина',st:'Подтверждено',img:'img/1.jpg',d:'21',m:'дек'},{t:'Чистка и уход',w:'30 ноя · Д-р Ирина',st:'Завершено',done:true,img:'img/4.jpg'}],
+club:{since:'пациент с 2025',k:'Карта пациента',level:'Курс 2 из 4',pts:'Сияние',next:'следующий 21 дек',pct:50,note:'Фото «до/после» и рекомендации врача — внутри'},
+perks:[['doc','Анкета и согласия','Здесь пациент заполнит анкету и подпишет согласие до визита','заполнено ✓'],['drop','Мой уход дома','Здесь будет план ухода от врача с напоминаниями','утро · вечер']],
+pushes:[['Skin Lab','Через 3 дня второй визит курса «Сияние» — подтвердите время']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

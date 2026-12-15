@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Sound Room — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0b0b0f;--surface:#17171d;--surface2:#24242c;--ink:#f4f4f6;--mut:#acacb8;--line:rgba(255,255,255,.08);--acc:#9333ea;--acc2:#ec4899;--on:#fff;--r:14px;--rs:10px;--fh:"Space Grotesk",sans-serif;--fb:"Space Grotesk",sans-serif;--hw:700;--hls:-.02em;--navbg:rgba(11,11,15,.94);--clubbg:linear-gradient(135deg,#a855f7,#ec4899 60%,#f97316);--nextbg:linear-gradient(120deg,#2a1840,#17171d)}
+#sp{--spbg:#0b0b0f}#sp .lg{font-size:34px;letter-spacing:.3em;margin-right:-.3em}
+.quick button{background:#232329}
+.c.ov .im{aspect-ratio:1}.c{width:170px}
+.chip{background:#232329}.chip.on{background:var(--acc);color:#fff}
+.np{position:absolute;left:8px;right:8px;bottom:76px;z-index:9;display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:#3b1d5e}
+.np img{width:42px;height:42px;border-radius:8px;object-fit:cover}.np b{display:block;font-size:13.5px}.np small{font-size:12px;color:#c9b5e8}
+.np .eq{display:flex;gap:2px;align-items:flex-end;height:16px}.np .eq i{width:3px;background:#fff;animation:eq 1s infinite ease-in-out}.np .eq i:nth-child(2){animation-delay:.2s}.np .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Sound Room',logo:'SOUND',tagline:'студия · Лондон',pushIcon:'SR',cur:'£',rate:1/44,mode:'slots',dayLbl:'День',slotLbl:'Время сессии',slots:['10:00','12:00','14:00','16:00','18:00','20:00','22:00','00:00'],card:'ov',catStyle:'list',catTitle:'Комнаты и услуги',catWord:'вариантов',
+place:'Sound Room, Шордич',okTitle:'Сессия забронирована',okWhat:'Комната',okBtn:'Мои сессии',bkTitle:'Сессии',payLater:'оплата на месте',optLbl:'Длительность',addLbl:'Добавить к сессии',
+bookPush:'До сессии 2 часа: {t}. Барабаны настроены 🥁',likeMsg:'Сохранили в «Моё»',
+nav:[{id:'home',label:'Главная',icon:'home'},{id:'catalog',label:'Комнаты',icon:'grid'},{id:'bookings',label:'Сессии',icon:'cal'},{id:'profile',label:'Профиль',icon:'user'}],
+top:'<div class="who"><small>Добрый вечер</small><b>Готовы звучать?</b></div><button class="ib" data-push="Sound Room|Сегодня в 22:00 свободна большая комната — −30%"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>',
+home:[{type:'chips',items:['Все','Запись','Репетиции','Уроки']},
+ {type:'quick',items:[['Запись вокала','img/1.jpg','m1'],['Фортепиано','img/2.jpg','m2'],['Гитарная','img/3.jpg','m3'],['Барабаны','img/4.jpg','m4'],['Сведение','img/5.jpg','m5'],['Подкаст','img/7.jpg','m6']]},
+ {type:'next',title:'Ваша следующая сессия'},
+ {type:'hcards',title:'Комнаты',more:'catalog',ids:['m1','m3','m4','m2'],style:'ov'},
+ {type:'promo',k:'ночной тариф',t:'После 22:00 −30%',s:'Репетиция группы до утра со скидкой',img:'img/4.jpg',push:'Sound Room|Ночной тариф применится автоматически'},
+ {type:'stats',title:'Ваш звук в цифрах',items:[['14','сессий'],['3','трека'],['42 ч','в студии']]}],
+items:[
+ {id:'m1',t:'Vocal Booth',s:'Запись вокала · звукорежиссёр',cat:'Запись',img:'img/1.jpg',price:1500,unit:' / час',rating:4.9,n:87,tags:['Neumann','Звукорежиссёр','Тюнинг'],desc:'Тихая будка, конденсаторный микрофон и звукорежиссёр. Трек — в чат на следующий день.',opts:[['1 час',0],['2 часа',1400],['Полный день',7500]],adds:[['Сведение трека',2500],['Видео процесса',1500]]},
+ {id:'m2',t:'Piano Room',s:'Рояль · уроки и репетиции',cat:'Уроки',img:'img/2.jpg',price:900,unit:' / час',rating:4.8,n:54,tags:['Рояль','Тёплый свет'],desc:'Комната с роялем для занятий, распевок и камерной записи.',opts:[['1 час',0],['2 часа',800]]},
+ {id:'m3',t:'Guitar Lab',s:'Гитары, усилители, педали',cat:'Репетиции',img:'img/3.jpg',price:700,unit:' / час',rating:4.7,n:61,tags:['3 усилителя','Педалборд'],desc:'Всё, чтобы прийти с одним медиатором.',opts:[['1 час',0],['3 часа',1300]]},
+ {id:'m4',t:'Big Stage',s:'Репетиционная база для группы',cat:'Репетиции',img:'img/4.jpg',price:1200,unit:' / час',rating:4.9,n:120,badge:'Хит',tags:['Сцена','Свет','Барабаны'],desc:'Большая комната со сценой и светом — репетируйте как на концерте.',opts:[['2 часа',1200],['4 часа',3400]],adds:[['Запись репетиции',800]]},
+ {id:'m5',t:'Mix & Master',s:'Сведение и мастеринг',cat:'Запись',img:'img/5.jpg',price:3500,unit:' / трек',rating:5.0,n:33,tags:['Онлайн','3 правки'],desc:'Пришлите дорожки — вернём готовый трек за 3 дня.'},
+ {id:'m6',t:'Podcast Set',s:'Подкаст на 2–4 голоса',cat:'Запись',img:'img/7.jpg',price:1800,unit:' / час',rating:4.8,n:19,tags:['4 микрофона','Видео'],desc:'Студия для подкастов с видео в 2 камеры.'},{id:'m7',t:'DJ Booth',s:'Вертушки, контроллер, неон',cat:'Репетиции',img:'img/6.jpg',price:1320,unit:' / час',rating:4.9,n:72,tags:['2 вертушки','Мониторы'],desc:'DJ-кабина для сетов и записи миксов.'},
+ {id:'m8',t:'Grand Piano Hall',s:'Концертный рояль · уроки',cat:'Уроки',img:'img/8.jpg',price:1540,unit:' / час',rating:5.0,n:48,tags:['Рояль','Тихий зал'],desc:'Тихий зал с роялем для уроков и записи.'}],
+bookings:[{t:'Big Stage',w:'12 дек, 20:00 · 2 часа',st:'Подтверждено',img:'img/4.jpg',d:'12',m:'дек'},{t:'Vocal Booth',w:'28 ноя · запись демо',st:'Трек готов',done:true,img:'img/1.jpg'},{t:'Mix & Master',w:'5 ноя · сингл',st:'Готово',done:true,img:'img/5.jpg'}],
+club:{since:'в студии с 2025',k:'Абонемент',level:'10 часов',pts:'6 из 10',next:'4 часа осталось',pct:60,note:'Каждый 10-й час — в подарок'},
+perks:[['music','Мои треки','Здесь будут все записи клиента — слушать прямо в приложении','3 трека'],['mic','Звукорежиссёры','Здесь клиент выберет звукорежиссёра и посмотрит его работы','4 человека']],
+pushes:[['Sound Room','Сегодня в 22:00 свободна большая комната — ночной тариф −30%']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

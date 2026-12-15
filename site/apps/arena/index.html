@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Arena — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#07080b;--surface:#11141a;--surface2:#1c212b;--ink:#eef2f7;--mut:#8d97a7;--line:rgba(255,255,255,.07);--acc:#4ade80;--on:#07080b;--r:14px;--rs:10px;--fh:"Chakra Petch",sans-serif;--fb:Inter,sans-serif;--hw:700;--hls:0;--navbg:rgba(7,8,11,.94);--clubbg:linear-gradient(135deg,#0f3d24,#07080b);--promobg:#4ade80;--promoink:#07080b;--nextbg:linear-gradient(120deg,#0f2a1c,#11141a)}
+#sp .lg{font-size:46px;letter-spacing:.14em;text-transform:uppercase}.c .im{aspect-ratio:16/10}.c{width:230px}.h{text-transform:uppercase;letter-spacing:.02em}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Arena',logo:'ARENA',tagline:'компьютерный клуб 24/7 · Пермь',pushIcon:'A',cur:'₽',rate:1,mode:'slots',dayLbl:'День',slotLbl:'Время начала',slots:['12:00','14:00','16:00','18:00','20:00','22:00','00:00'],card:'top',catStyle:'list',catTitle:'Зоны',catWord:'зон',
+place:'Arena, ул. Ленина, 60',okTitle:'Место забронировано',okWhat:'Зона',okBtn:'Мои брони',bkTitle:'Брони',payLater:'оплата на месте',optLbl:'Сколько часов',addLbl:'Добавить',
+bookPush:'Место ждёт вас: {t}. ПК включим за 5 минут до начала',likeMsg:'Сохранили',personMsg:'Админ на связи 24/7',
+nav:[{id:'home',label:'Клуб',icon:'home'},{id:'catalog',label:'Зоны',icon:'grid'},{id:'bookings',label:'Брони',icon:'ticket'},{id:'profile',label:'Профиль',icon:'user'}],
+top:'<div style="flex:1"><small class="mut">Свободно сейчас</small><br><b>18 из 40 мест</b></div><button class="ib" data-push="Arena|Турнир в субботу: призовой фонд 50 000 ₽ — запишите команду"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>',
+home:[{type:'html',html:'<h1 class="h" style="font-size:38px;margin:6px 0 0">Забронируй<br>своё место</h1><p class="mut" style="margin:6px 0 0">Топовые ПК, PlayStation-комнаты и турниры каждую неделю</p>'},
+ {type:'stats',items:[['40','игровых мест'],['24/7','открыто'],['240 Гц','мониторы']]},
+ {type:'hcards',title:'Зоны клуба',more:'catalog',ids:['a1','a2','a4','a6'],style:'top'},
+ {type:'promo',k:'ночной пакет',t:'22:00–08:00 за 590 ₽',s:'10 часов игры и энергетик в подарок',img:'img/5.jpg',push:'Arena|Ночной пакет можно забронировать до 21:00'},
+ {type:'next',k:'турнир',t:'Суббота, 18:00 · 5×5',s:'призовой фонд 50 000 ₽',cta:'Записать команду',open:'a4'},
+ {type:'list',title:'Добавить к брони',ids:['a7','a6']}],
+items:[{id:'a1',t:'Зона Standard',s:'RTX 4060 · 165 Гц',cat:'ПК',img:'img/1.jpg',price:150,rating:4.8,n:1240,tags:['RTX 4060','165 Гц'],desc:'Мощные ПК для всех популярных игр.',unit:' / час',opts:[['1 час',0],['3 часа',300],['5 часов',550]]},{id:'a2',t:'PlayStation VIP',s:'Диван · большой ТВ',cat:'Консоли',img:'img/2.jpg',price:600,rating:4.9,n:410,tags:['До 4 гостей','Диван'],desc:'Отдельная комната с консолью и большим экраном.',badge:'Хит',unit:' / час',opts:[['1 час',0],['3 часа',1500]]},{id:'a3',t:'Зона Pro',s:'RTX 4080 · 240 Гц',cat:'ПК',img:'img/3.jpg',price:250,rating:4.9,n:620,tags:['RTX 4080','240 Гц','Кресло Pro'],desc:'Для киберспорта и стримов.',unit:' / час',opts:[['1 час',0],['3 часа',500]]},{id:'a4',t:'Турнир 5×5',s:'Суббота · 18:00',cat:'Турниры',img:'img/4.jpg',price:2500,rating:4.9,n:96,tags:['Команда 5 человек','Призы'],desc:'Запишите команду и получите место на сцене.',badge:'Новинка',unit:' / команда'},{id:'a5',t:'Буткемп',s:'Комната на 5 мест',cat:'ПК',img:'img/5.jpg',price:1200,rating:4.8,n:140,tags:['5 ПК','Своя комната'],desc:'Тренировки команды в отдельной комнате.',unit:' / час'},{id:'a6',t:'Гарнитура Pro',s:'Аренда к месту',cat:'Добавки',img:'img/6.jpg',price:100,rating:4.7,n:330,tags:['7.1 звук'],desc:'Профессиональная гарнитура к любому месту.'},{id:'a7',t:'Бар',s:'Снеки и напитки к месту',cat:'Добавки',img:'img/7.jpg',price:250,rating:4.8,n:880,tags:['Принесём к ПК'],desc:'Закажите к брони — принесём к началу.',from:true},{id:'a8',t:'Геймпад',s:'Аренда к ПК',cat:'Добавки',img:'img/8.jpg',price:50,rating:4.6,n:120,tags:['Беспроводной'],desc:'Для игр, где удобнее с геймпадом.'}],
+bookings:[{t:'Зона Pro · место 14',w:'сегодня 20:00 · 3 часа',st:'Подтверждено',img:'img/3.jpg',d:'14',m:'дек'},{t:'PlayStation VIP',w:'в пятницу · 4 друга',st:'Завершено',done:true,img:'img/2.jpg'},{t:'Ночной пакет',w:'на прошлой неделе',st:'Завершено',done:true,img:'img/5.jpg'}],
+club:{since:'игрок с 2024',k:'Arena Pass',level:'Diamond',pts:'38 часов на балансе',next:'5 часов в подарок через 12 ч',pct:76,note:'Каждые 50 часов — 5 часов в подарок'},
+perks:[['ticket','Абонемент','Здесь клиент купит пакет часов со скидкой','38 ч'],['users','Моя команда','Здесь собирается команда на турнир и общая бронь','5 игроков']],
+pushes:[['Arena','Твоё место 14 свободно сегодня с 20:00 — забронировать?']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

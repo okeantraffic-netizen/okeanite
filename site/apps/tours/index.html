@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Blue Line — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#fff;--surface:#f1f5f9;--surface2:#e2e8f0;--ink:#0b2545;--mut:#64748b;--acc:#0b2545;--on:#fff;--r:18px;--rs:12px;--fh:"Plus Jakarta Sans",sans-serif;--fb:"Plus Jakarta Sans",sans-serif;--hw:800;--hls:-.02em;--clubbg:linear-gradient(135deg,#0b2545,#13315c 50%,#0e7490);--promobg:#ffc93c;--promoink:#0b2545}
+#sp{--spbg:#0b2545;--spink:#fff}#sp .lg{font-size:38px}#sp .lg i{color:#ffc93c;font-style:normal}
+.badge{background:#ffc93c;color:#0b2545}
+.hero{min-height:330px;margin:0 -16px;border-radius:0 0 28px 28px}
+.tab#t-home{padding-top:0}
+.hero .h{font-size:34px}
+.hsearch{position:relative;margin:-26px 6px 0;z-index:2;display:flex;align-items:center;gap:10px;height:54px;padding:0 16px;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(11,37,69,.16);color:var(--mut);width:calc(100% - 12px)}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Blue Line',logo:'blue<i>line</i>',tagline:'яхты и туры · Вьетнам',pushIcon:'BL',cur:'$',rate:1/35,mode:'slots',dayLbl:'Дата',slotLbl:'Отправление',slots:['07:30','08:30','09:30','13:00','15:30','16:30'],card:'top',catStyle:'cards',catTitle:'Туры и яхты',catWord:'предложений',
+place:'пирс Туанчау',okTitle:'Вы в списке гостей',okWhat:'Тур',okBtn:'Мои билеты',bkTitle:'Билеты',payLater:'оплата на пирсе',optLbl:'Формат',addLbl:'Добавить',routeLabel:'Точка сбора',routeMsg:'Здесь откроется карта с точкой сбора и трансфером',
+bookPush:'Завтра {t}. Трансфер заберёт из отеля в 07:00 🌊',likeMsg:'Сохранили. Пришлём, если появятся места',
+nav:[{id:'home',label:'Главная',icon:'home'},{id:'catalog',label:'Туры',icon:'boat'},{id:'bookings',label:'Билеты',icon:'ticket'},{id:'profile',label:'Профиль',icon:'user'}],
+home:[{type:'hero',img:'img/1.jpg',k:'Залив Халонг · декабрь',t:'Острова, которые хочется запомнить',s:'Яхты, катамараны и снорклинг с гидом',go:'catalog'},
+ {type:'html',html:'<button class="hsearch" data-go="catalog"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg>Халонг, Ланха, закат…</button>'},
+ {type:'stories',items:[['Халонг','img/2.jpg'],['Снорклинг','img/3.jpg'],['Закаты','img/4.jpg'],['Яхты','img/1.jpg'],['Ланха','img/4.jpg']]},
+ {type:'hcards',title:'Лучшее завтра',more:'catalog',ids:['t1','t6','t3','t8'],style:'top'},
+ {type:'promo',k:'группа от 4',t:'−20% на катамаран',s:'соберите друзей — скидка применится сама',icon:'boat',push:'Blue Line|Скидка группы применится в корзине'},
+ {type:'list',title:'Осталось мало мест',ids:['t4','t7','t2']}],
+items:[
+ {id:'t1',t:'Катамаран по Халонгу',s:'Целый день · обед · снорклинг',cat:'Яхты',img:'img/1.jpg',g:['img/3.jpg','img/2.jpg'],price:3900,from:true,rating:4.9,n:1240,badge:'Бестселлер',tags:['8 часов','Обед','Гид RU/EN','Маски'],desc:'Скалы Халонга, скрытая лагуна и снорклинг у рифа. Трансфер из отеля включён.',opts:[['Групповой',0],['Приватный катамаран',22000]],adds:[['Дрон-съёмка',1500],['Гидрокостюм',200]]},
+ {id:'t2',t:'Сампан на тайные пляжи',s:'4 часа · 3 пляжа',cat:'Острова',img:'img/2.jpg',price:1800,rating:4.8,n:530,tags:['4 часа','До 6 человек'],desc:'Вьетнамская лодка-сампан и пляжи без толп.',opts:[['Групповой',0],['Приватный',4500]]},
+ {id:'t3',t:'Снорклинг у островов Ланха',s:'Целый день · морской парк',cat:'Снорклинг',img:'img/3.jpg',price:4200,rating:4.9,n:880,tags:['Скоростной катер','Черепахи'],desc:'Самая прозрачная вода залива.',opts:[['Групповой',0]],adds:[['Фото под водой',900]]},
+ {id:'t4',t:'Закат в заливе Ланха',s:'Вечер · каяки и ужин',cat:'Острова',img:'img/4.jpg',price:2900,rating:4.9,n:410,badge:'4 места',tags:['Каяки','Ужин','Фонарики'],desc:'Каяки между скалами и ужин на воде при закате.',opts:[['Групповой',0]]},{id:'t5',t:'Каяки среди скал',s:'3 часа · лагуна · гид',cat:'Каяки',img:'img/5.jpg',price:1575,from:true,rating:4.9,n:620,tags:['3 часа','Гид','Без опыта'],desc:'Изумрудная вода и скалы на расстоянии вытянутой руки.',opts:[['Групповой',0],['Приватный',2800]]},
+ {id:'t6',t:'Круиз на закате',s:'Вечер · ужин на палубе',cat:'Яхты',img:'img/6.jpg',price:5600,from:true,rating:4.95,n:340,badge:'Хит',tags:['Ужин','Шезлонги','Музыка'],desc:'Белая яхта, шезлонги на палубе и закат между островами.',opts:[['Групповой',0],['Приватная яхта',26000]]},
+ {id:'t7',t:'Пещера света',s:'Полдня · каяк в пещере',cat:'Пещеры',img:'img/7.jpg',price:2450,from:true,rating:4.9,n:280,tags:['Каяк','Фото-спот','Гид'],desc:'Лучи солнца над бирюзовой водой — главный фото-спот залива.',opts:[['Групповой',0]]},
+ {id:'t8',t:'Джонка под красными парусами',s:'2 дня · ночь в заливе',cat:'Яхты',img:'img/8.jpg',price:4200,from:true,rating:4.93,n:190,tags:['Ночь на борту','Все блюда','Тай-чи на рассвете'],desc:'Традиционная джонка, ночь в тихой бухте и туман на рассвете.',opts:[['Каюта Deluxe',0],['Каюта Suite',3500]]}],
+bookings:[{t:'Катамаран по Халонгу',w:'15 дек, 07:30 · 2 взрослых',st:'Билет готов',img:'img/1.jpg',d:'15',m:'дек'},{t:'Пещера света',w:'2 ноя · 2 взрослых',st:'Завершено',done:true,img:'img/7.jpg'}],
+club:{since:'с нами с 2025',k:'Blue Miles',level:'Explorer',pts:'2 400 миль',next:'до Captain 600',pct:80,note:'Мили = скидка на следующий тур'},
+perks:[['ticket','QR-билеты','Здесь будут билеты с QR — показать на пирсе','1 активный'],['sun','Прогноз моря','Здесь будет погода и волна на день тура','штиль']],
+pushes:[['Blue Line','На завтрашний катамаран осталось 4 места ⛵']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

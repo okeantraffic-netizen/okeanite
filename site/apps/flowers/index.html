@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Petal — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#fbf6f4;--surface:#f4e9e5;--surface2:#ead8d1;--ink:#3b2a2a;--mut:#86706b;--acc:#c4677a;--on:#fff;--r:24px;--rs:18px;--fh:"Playfair Display",serif;--fb:"Nunito Sans",sans-serif;--hw:600;--hls:0;--clubbg:linear-gradient(135deg,#e7a3b1,#c4677a);--promobg:#3b2a2a;--promoink:#fff}
+#sp .lg{font-size:46px;font-style:italic}.c .im{aspect-ratio:4/5}.c{width:200px}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Petal',logo:'Petal',tagline:'цветы за 60 минут · Санкт-Петербург',pushIcon:'P',cur:'₽',rate:1,mode:'cart',card:'top',catStyle:'cards',catTitle:'Букеты',catWord:'букетов',eta:'60 минут',delivery:'бесплатно',
+okBtn:'Мои заказы',bkTitle:'Заказы',addLabel:'В корзину',optLbl:'Размер',addLbl:'Добавить к букету',likeMsg:'Сохранили — напомним перед праздником',
+nav:[{id:'home',label:'Цветы',icon:'home'},{id:'catalog',label:'Букеты',icon:'leaf'},{id:'bookings',label:'Заказы',icon:'bag'},{id:'profile',label:'Я',icon:'user'}],
+top:'<div style="flex:1"><small class="mut">Доставим за 60 минут</small><br><b>Невский пр., 28 ▾</b></div><button class="ib" data-push="Petal|Через 3 дня 8 Марта — соберём букет заранее?"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>',
+home:[{type:'html',html:'<h1 class="h" style="font-size:40px;margin:6px 0 0;font-style:italic">Повод не нужен</h1><p class="mut" style="margin:6px 0 0">Свежие цветы утром — у получателя через час, с фото букета до отправки</p>'},
+ {type:'hero',img:'img/1.jpg',k:'букет дня',t:'Белые пионы',s:'15 пионов в крафте · −15% до 18:00',cta:'Хочу такой',open:'p1'},
+ {type:'icons',items:[['heart','Любимой'],['gift','День рождения'],['leaf','В интерьер'],['star','Свадьба']]},
+ {type:'hcards',title:'Чаще дарят',more:'catalog',ids:['p1','p2','p3','p4'],style:'top'},
+ {type:'promo',k:'подписка',t:'Цветы каждую пятницу',s:'4 букета в месяц со скидкой 20%',img:'img/8.jpg',push:'Petal|Первый букет по подписке приедет в пятницу'},
+ {type:'list',title:'Ещё к букету',ids:['p6','p7']}],
+items:[{id:'p1',t:'Белые пионы',s:'15 пионов · крафт',cat:'Букеты',img:'img/1.jpg',price:6900,rating:4.9,n:512,tags:['15 шт','Крафт','Открытка'],desc:'Пышные пионы с эвкалиптом — самый популярный букет сезона.',badge:'Хит',opts:[['15 шт',0],['25 шт',3900],['51 шт',11900]],adds:[['Открытка с текстом',0],['Ваза',990]]},{id:'p2',t:'Садовые розы',s:'Пудровые · 11 роз',cat:'Букеты',img:'img/2.jpg',price:5400,rating:4.9,n:388,tags:['11 шт','Пудровые'],desc:'Нежные пионовидные розы в бумаге.',opts:[['11 шт',0],['21 шт',3800]],adds:[['Шоколад',690]]},{id:'p3',t:'Розы в шляпной коробке',s:'Красные · 25 роз',cat:'Коробки',img:'img/3.jpg',price:8900,rating:4.8,n:264,tags:['25 шт','Коробка'],desc:'Красные розы в круглой коробке — стоят до 10 дней.',badge:'Новинка'},{id:'p4',t:'Тюльпаны микс',s:'25 тюльпанов',cat:'Букеты',img:'img/4.jpg',price:3900,rating:4.8,n:610,tags:['25 шт','Весна'],desc:'Яркие тюльпаны в стеклянной вазе.',badge:'−20%',old:4900},{id:'p5',t:'Авторский букет',s:'Флорист соберёт сам',cat:'Букеты',img:'img/5.jpg',price:4500,rating:5.0,n:120,tags:['Фото до отправки'],desc:'Скажите повод — флорист подберёт цветы и пришлёт фото.',from:true},{id:'p6',t:'Белая орхидея',s:'В керамическом кашпо',cat:'Растения',img:'img/6.jpg',price:4200,rating:4.9,n:96,tags:['Живое растение'],desc:'Орхидея цветёт до 3 месяцев.'},{id:'p7',t:'Доставка к двери',s:'Курьер · 60 минут',cat:'Сервис',img:'img/7.jpg',price:0,rating:4.9,n:900,tags:['60 минут','Фото вручения'],desc:'Курьер пришлёт фото вручения в приложение.'},{id:'p8',t:'Сухоцветы',s:'Эвкалипт и хлопок',cat:'Интерьер',img:'img/8.jpg',price:3200,rating:4.8,n:74,tags:['Стоят годами'],desc:'Композиция, которая не требует воды.'}],
+bookings:[{t:'Белые пионы · 25 шт',w:'сегодня к 18:00 · Мария',st:'Флорист собирает',img:'img/1.jpg',d:'14',m:'фев'},{t:'Тюльпаны микс',w:'8 марта · мама',st:'Вручено, есть фото',done:true,img:'img/4.jpg'},{t:'Орхидея',w:'новоселье',st:'Вручено',done:true,img:'img/6.jpg'}],
+club:{since:'с нами с 2025',k:'Petal Club',level:'Rose',pts:'1 100 бонусов',next:'до Peony 900',pct:55,note:'Напомним о важных датах близких'},
+perks:[['cal','Важные даты','Здесь клиент сохранит дни рождения близких — приложение напомнит','4 даты'],['pin','Адреса получателей','Здесь будут сохранённые адреса мамы, офиса, подруги','3 адреса']],
+pushes:[['Petal','У мамы день рождения через 2 дня — повторить прошлый букет?']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

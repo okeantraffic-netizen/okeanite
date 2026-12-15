@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Villa Azure — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>html{color-scheme:light}:root{--bg:#fff;--surface:#f6f6f4;--surface2:#e8e8e4;--ink:#1c1c1a;--mut:#74746e;--acc:#0f766e;--on:#fff;--like:#ff385c;--r:18px;--rs:12px;--fh:Outfit,sans-serif;--fb:Outfit,sans-serif;--hw:500;--hls:-.02em;--clubbg:linear-gradient(135deg,#0f766e,#134e4a)}
+#sp .lg{font-weight:300;letter-spacing:.24em;font-size:30px}
+.pillsearch{display:flex;align-items:center;gap:12px;margin-top:8px;padding:10px 10px 10px 18px;border-radius:999px;box-shadow:0 6px 22px rgba(0,0,0,.1);border:1px solid var(--line);width:100%}
+.pillsearch b{display:block;font-size:15px}.pillsearch small{color:var(--mut);font-size:12.5px}
+.pillsearch i{margin-left:auto;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}
+.icons button i{background:transparent;width:auto;height:30px}.icons button{border-bottom:2px solid transparent;border-radius:0;padding-bottom:8px}.icons button.on{border-color:var(--ink)}.icons button.on i{background:transparent;color:var(--ink)}
+.c.wide .im{aspect-ratio:1}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Villa Azure',logo:'AZURE',tagline:'виллы у океана · Бали',pushIcon:'VA',cur:'$',rate:1/35,mode:'dates',nightWord:'ночей',card:'wide',catStyle:'cards',catTitle:'Виллы',catWord:'вилл',
+place:'Villa Azure',okTitle:'Вилла забронирована',okWhat:'Вилла',okBtn:'Мои поездки',bkTitle:'Поездки',payLater:'предоплата 30%',optLbl:'Гостей',addLbl:'Сервисы',
+bookPush:'Ждём вас: {t}. Менеджер встретит у ворот',likeMsg:'Сохранили в вишлист',
+nav:[{id:'home',label:'Поиск',icon:'search'},{id:'fav',label:'Вишлист',icon:'heart'},{id:'bookings',label:'Поездки',icon:'cal'},{id:'profile',label:'Профиль',icon:'user'}],
+liked:['v2'],
+home:[{type:'html',html:'<button class="pillsearch" data-push="Villa Azure|Подобрали 4 виллы на 14–21 декабря"><div><b>Куда едем?</b><small>Бали · 14–21 дек · 4 гостя</small></div><i><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></i></button>'},
+ {type:'icons',items:[['pool','Бассейн'],['sun','У моря'],['spark','Люкс'],['leaf','Тропики'],['heart','Для двоих']]},
+ {type:'hcards',title:'Виллы недели',ids:['v1','v8','v5','v2','v3'],style:'wide'},
+ {type:'promo',k:'от 7 ночей',t:'Трансфер в подарок',s:'и завтрак в бассейне в первое утро',img:'img/4.jpg',push:'Villa Azure|Трансфер добавится при бронировании от 7 ночей'},
+ {type:'map',title:'На карте',pins:[['$530',30,45,'v1'],['$280',62,62,'v2'],['$355',48,25,'v3']]}],
+items:[
+ {id:'v1',t:'Azure Cliff Villa',s:'Улувату · 4 спальни · вид на закат',cat:'У моря',img:'img/1.jpg',g:['img/3.jpg','img/2.jpg'],price:18500,unit:' / ночь',rating:4.97,n:128,badge:'Выбор гостей',tags:['8 гостей','Инфинити-бассейн','Шеф по запросу'],desc:'Вилла на скале с бассейном-инфинити. Закаты прямо из спальни.',opts:[['До 4 гостей',0],['До 8 гостей',3500]],adds:[['Трансфер из аэропорта',1200],['Плавающий завтрак',900],['Ужин от шефа',4500]]},
+ {id:'v2',t:'Ocean Suite',s:'Семиньяк · 1 спальня · для двоих',cat:'Для двоих',img:'img/2.jpg',g:['img/4.jpg'],price:9800,unit:' / ночь',rating:4.93,n:86,tags:['2 гостя','Вид на океан'],desc:'Светлая спальня с террасой над океаном.',opts:[['2 гостя',0]],adds:[['Плавающий завтрак',900],['Спа для двоих',3200]]},
+ {id:'v3',t:'Teak Pavilion',s:'Чангу · 3 спальни · тропический сад',cat:'Тропики',img:'img/3.jpg',g:['img/1.jpg'],price:12400,unit:' / ночь',rating:4.9,n:64,tags:['6 гостей','Сад','Тик'],desc:'Открытая гостиная под тиковой крышей и сад с пальмами.',opts:[['До 4 гостей',0],['До 6 гостей',2000]]},
+ {id:'v4',t:'Floating Breakfast Villa',s:'Убуд · 2 спальни',cat:'Бассейн',img:'img/4.jpg',g:['img/2.jpg'],price:11200,unit:' / ночь',rating:4.95,n:72,badge:'Новинка',tags:['4 гостя','Бассейн'],desc:'Завтрак на воде каждое утро — уже в цене.',opts:[['До 4 гостей',0]]},{id:'v5',t:'Jungle Pool Villa',s:'Убуд · 2 спальни · бассейн в джунглях',cat:'Тропики',img:'img/5.jpg',price:13650,unit:' / ночь',rating:4.96,n:74,tags:['4 гостя','Свой бассейн','Йога-дек'],desc:'Вилла в утреннем тумане джунглей, свой бассейн и тишина.',opts:[['До 4 гостей',0]]},
+ {id:'v6',t:'Rice Terrace House',s:'Тегаллаланг · 3 спальни · вид на террасы',cat:'Тропики',img:'img/6.jpg',price:10850,unit:' / ночь',rating:4.92,n:52,tags:['6 гостей','Тик','Вид на рис'],desc:'Открытая гостиная с видом на рисовые террасы.',opts:[['До 6 гостей',0]]},
+ {id:'v7',t:'Canopy Ocean Suite',s:'Санур · 1 спальня · балдахин',cat:'Для двоих',img:'img/7.jpg',price:9100,unit:' / ночь',rating:4.95,n:96,badge:'Для пар',tags:['2 гостя','Вид на океан','Балдахин'],desc:'Белая спальня с балдахином и океаном в окне — для медового месяца.',opts:[['2 гостя',0]]},
+ {id:'v8',t:'Sunrise Infinity Villa',s:'Амед · 4 спальни · вид на вулкан',cat:'У моря',img:'img/8.jpg',price:16450,unit:' / ночь',rating:4.98,n:41,tags:['8 гостей','Инфинити','Завтрак в бассейне'],desc:'Рассвет над вулканом прямо из бассейна-инфинити.',opts:[['До 4 гостей',0],['До 8 гостей',3000]]}],
+bookings:[{t:'Azure Cliff Villa',w:'14–21 дек · Улувату · 4 гостя',st:'Подтверждено',img:'img/1.jpg',d:'14',m:'дек'},{t:'Jungle Pool Villa',w:'август · Убуд',st:'Завершено',done:true,img:'img/5.jpg'},{t:'Ocean Suite',w:'2–6 ноя · Семиньяк',st:'Завершено',done:true,img:'img/2.jpg'}],
+club:{since:'гость с 2025',k:'Azure Circle',level:'Gold',pts:'2 поездки',next:'ещё 1 до Platinum',pct:66,note:'Ранний заезд и поздний выезд бесплатно'},
+perks:[['chat','Консьерж 24/7','Здесь будет чат с консьержем: такси, ужин, яхта','онлайн'],['doc','Договор и чек-ин','Здесь гость пройдёт онлайн-регистрацию и получит код от двери','за 1 день']],
+pushes:[['Villa Azure','На ваши даты освободилась Azure Cliff Villa — −10% до завтра']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

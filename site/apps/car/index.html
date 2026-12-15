@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Drive — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#fff;--surface:#f3f4f6;--surface2:#e5e7eb;--ink:#0b0c0f;--mut:#5d6470;--acc:#1f4cff;--on:#fff;--r:22px;--rs:14px;--fh:Manrope,sans-serif;--fb:Manrope,sans-serif;--hw:800;--hls:-.03em;--clubbg:linear-gradient(135deg,#0b0c0f,#1f4cff);--mapbg:#eef1f6;--mapsea:#d6e4f5}
+#sp .lg{font-size:46px;letter-spacing:-.04em}#sp .lg i{color:var(--acc);font-style:normal}
+.dbar{display:flex;align-items:center;gap:0;margin-top:12px;border-radius:18px;background:var(--surface);overflow:hidden}
+.dbar button{flex:1;padding:12px 14px;text-align:left}.dbar button+button{border-left:1px solid var(--surface2)}
+.dbar small{display:block;color:var(--mut);font-size:12px}.dbar b{font-size:15px}
+.c.wide .tx b{font-size:17px}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Drive',logo:'drive<i>.</i>',tagline:'аренда авто · Лазурный берег',pushIcon:'D',cur:'€',rate:1/38,mode:'dates',nightWord:'дней',card:'wide',catStyle:'cards',catTitle:'Автопарк',catWord:'машин',
+place:'выдача в аэропорту',okTitle:'Машина забронирована',okWhat:'Авто',okBtn:'Мои поездки',bkTitle:'Поездки',payLater:'оплата при выдаче',
+bookPush:'Бронь подтверждена: {t}. Пригоним чистую и с полным баком',likeMsg:'Сохранили. Сообщим, если цена снизится',
+nav:[{id:'home',label:'Поиск',icon:'search'},{id:'catalog',label:'Автопарк',icon:'car'},{id:'bookings',label:'Поездки',icon:'key'},{id:'profile',label:'Профиль',icon:'user'}],
+top:'<div class="who"><small>Получить машину</small><b>Ницца · аэропорт ▾</b></div><button class="ib" data-push="Drive|Скидка −15% на аренду от 7 дней до 20 декабря"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>',
+home:[{type:'html',html:'<h1 class="h" style="font-size:34px;margin:6px 0 0">Куда поедем<br>на этой неделе?</h1><div class="dbar"><button data-go="catalog"><small>Забрать</small><b>14 дек, 10:00</b></button><button data-go="catalog"><small>Вернуть</small><b>21 дек, 10:00</b></button></div>'},
+ {type:'icons',items:[['car','Все'],['sun','Кабрио'],['shield','SUV'],['pin','Город'],['bolt','Электро']]},
+ {type:'hcards',title:'Популярно на этой неделе',more:'catalog',ids:['c1','c5','c8','c2'],style:'wide'},
+ {type:'promo',k:'от 7 дней',t:'−15% на неделю',s:'Детское кресло и второй водитель — бесплатно',img:'img/1.jpg',push:'Drive|Промокод WEEK15 уже в вашем профиле'},
+ {type:'map',title:'Выдача рядом с вами',pins:[['Аэропорт · 4 авто',28,40,'c2'],['Монако · 6',62,58,'c3'],['Канны · 3',45,82,'c4']]},
+ {type:'list',title:'Свободны сегодня',ids:['c6','c7','c3']}],
+items:[
+ {id:'c1',t:'Cabrio Riviera',s:'Кабриолет · 4 места · автомат',cat:'Кабрио',img:'img/1.jpg',price:3900,unit:' / день',rating:4.9,n:212,badge:'Хит сезона',tags:['4 места','Автомат','Бензин','Страховка'],desc:'Белый кабриолет для дороги вдоль моря. Пригоним в аэропорт или отель, вернёте там, где удобно.',opts:[['Базовая страховка',0],['Полная без франшизы',450]],adds:[['Детское кресло',0],['Второй водитель',0],['Wi-Fi роутер',150]]},
+ {id:'c2',t:'Urban SUV Noir',s:'Кроссовер · 5 мест · полный привод',cat:'SUV',img:'img/2.jpg',price:2900,unit:' / день',rating:4.8,n:164,tags:['5 мест','4×4','Камера 360°'],desc:'Чёрный кроссовер для семьи и дальних поездок по побережью.',opts:[['Базовая страховка',0],['Полная без франшизы',400]],adds:[['Детское кресло',0],['Багажник на крышу',200]]},
+ {id:'c3',t:'Mini Rosso',s:'Хэтчбек · 4 места · город',cat:'Город',img:'img/3.jpg',price:1200,unit:' / день',rating:4.7,n:98,badge:'−20%',old:1500,tags:['Экономный','Легко парковать'],desc:'Компактная машина для узких улиц Ниццы и Монако: паркуется где угодно.',opts:[['Базовая страховка',0],['Полная без франшизы',250]]},
+ {id:'c4',t:'Volt Sedan',s:'Электро · 5 мест · запас 500 км',cat:'Электро',img:'img/4.jpg',price:2600,unit:' / день',rating:4.9,n:131,tags:['Электро','Автопилот','Зарядка в отеле'],desc:'Тихий электроседан. Покажем в приложении все зарядки на побережье.',opts:[['Базовая страховка',0],['Полная без франшизы',380]],adds:[['Домашняя зарядка',300]]},{id:'c5',t:'Spider Verde',s:'Ретро-кабриолет · 2 места · механика',cat:'Кабрио',img:'img/5.jpg',price:6840,unit:' / день',rating:4.95,n:57,badge:'Редкий',tags:['2 места','Ретро','Кожаный салон'],desc:'Зелёный спайдер для серпантинов Монако. Фото на закате — в подарок от нас.',opts:[['Базовая страховка',0],['Полная без франшизы',600]]},
+ {id:'c6',t:'Città Rossa',s:'Хэтчбек · 4 места · город',cat:'Город',img:'img/6.jpg',price:2090,unit:' / день',rating:4.8,n:143,tags:['Экономный','Легко парковать','CarPlay'],desc:'Красный городской хэтчбек: старый город, узкие улицы и парковка где угодно.',opts:[['Базовая страховка',0],['Полная без франшизы',220]]},
+ {id:'c7',t:'Volt Grand',s:'Электро · 5 мест · запас 600 км',cat:'Электро',img:'img/7.jpg',price:4560,unit:' / день',rating:4.9,n:88,tags:['Электро','Панорамная крыша','Автопилот'],desc:'Флагманский электроседан. Зарядки на побережье — на карте в приложении.',opts:[['Базовая страховка',0],['Полная без франшизы',420]]},
+ {id:'c8',t:'Noir Grand SUV',s:'Премиум SUV · 7 мест · полный привод',cat:'SUV',img:'img/8.jpg',price:7980,unit:' / день',rating:4.97,n:61,badge:'Премиум',tags:['7 мест','4×4','Массаж сидений'],desc:'Большой чёрный SUV для семьи и горных дорог. Пригоним к трапу или отелю.',opts:[['Базовая страховка',0],['Полная без франшизы',700]]}],
+bookings:[{t:'Cabrio Riviera',w:'14–21 дек · аэропорт Ниццы',st:'Подтверждено',img:'img/1.jpg',d:'14',m:'дек'},{t:'Mini Rosso',w:'3–5 окт · Монако',st:'Завершено',done:true,img:'img/3.jpg'},{t:'Volt Sedan',w:'21–24 ноя · Канны',st:'Завершено',done:true,img:'img/4.jpg',d:'21',m:'ноя'}],
+club:{since:'клиент Drive с 2025',k:'Drive Club',level:'Silver',pts:'1 240 баллов',next:'до Gold 760',pct:62,note:'1 балл = 1 € на следующую аренду'},
+perks:[['doc','Документы и права','Здесь клиент загрузит права один раз — и больше не носит копии','загружены ✓'],['card','Способы оплаты','Здесь будут карты, СБП и Telegram Stars','2 карты'],['shield','Страховка и ДТП','Здесь будет пошаговая инструкция и кнопка «Вызвать помощь»','24/7']],
+pushes:[['Drive','Подарок: −15% на неделю аренды до 20 декабря 🎁']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

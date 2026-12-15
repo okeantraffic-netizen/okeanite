@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Volt Store — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#0a0a0b;--surface:#151517;--surface2:#232327;--ink:#f5f5f7;--mut:#9a9aa2;--line:rgba(255,255,255,.08);--acc:#f5f5f7;--on:#0a0a0b;--r:22px;--rs:16px;--fh:"Inter Tight",sans-serif;--fb:"Inter Tight",sans-serif;--hw:700;--hls:-.03em;--navbg:rgba(10,10,11,.94);--clubbg:linear-gradient(135deg,#3a3a40,#0a0a0b);--promobg:#f5f5f7;--promoink:#0a0a0b;--nextbg:linear-gradient(120deg,#1d1d22,#151517)}
+#sp .lg{font-size:40px}.c .im{aspect-ratio:1;background:#151517}.c{width:180px}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Volt Store',logo:'volt<i>.</i>',tagline:'электроника и гаджеты · Новосибирск',pushIcon:'V',cur:'₽',rate:1,mode:'cart',card:'top',catStyle:'cards',catTitle:'Каталог',catWord:'товаров',eta:'сегодня за 2 часа',delivery:'бесплатно',
+okBtn:'Мои заказы',bkTitle:'Заказы',addLabel:'В корзину',optLbl:'Вариант',addLbl:'Добавить',likeMsg:'Следим за ценой — сообщим, если подешевеет',
+nav:[{id:'home',label:'Главная',icon:'home'},{id:'catalog',label:'Каталог',icon:'bolt'},{id:'bookings',label:'Заказы',icon:'bag'},{id:'profile',label:'Профиль',icon:'user'}],
+top:'<div style="flex:1"><small class="mut">Доставка за 2 часа</small><br><b>Красный пр., 25 ▾</b></div><button class="ib" data-push="Volt Store|Наушники из избранного подешевели на 3 000 ₽"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>',
+home:[{type:'html',html:'<h1 class="h" style="font-size:40px;margin:6px 0 0">Новое — уже здесь</h1><p class="mut" style="margin:6px 0 0">Сравнение, рассрочка без переплаты и доставка за 2 часа</p>'},
+ {type:'hero',img:'img/1.jpg',k:'новинка',t:'Наушники Aura Pro',s:'шумоподавление · 40 часов работы',cta:'Подробнее',open:'t1'},
+ {type:'chips',items:['Все','Аудио','Часы','Смартфоны','Ноутбуки','Фото']},
+ {type:'hcards',title:'Популярное',more:'catalog',ids:['t1','t2','t5','t4'],style:'top'},
+ {type:'promo',k:'trade-in',t:'Сдайте старый смартфон',s:'и получите до 25 000 ₽ скидки',img:'img/3.jpg',push:'Volt Store|Оценим ваш смартфон за 2 минуты прямо в приложении'},
+ {type:'list',title:'Для работы',ids:['t6','t8']}],
+items:[{id:'t1',t:'Наушники Aura Pro',s:'Шумоподавление · 40 ч',cat:'Аудио',img:'img/1.jpg',price:24990,rating:4.9,n:1320,tags:['ANC','40 часов','USB-C'],desc:'Полноразмерные наушники с активным шумоподавлением.',badge:'Хит',opts:[['Чёрные',0],['Серебристые',0]]},{id:'t2',t:'Часы Pulse 3',s:'AMOLED · пульс, сон',cat:'Часы',img:'img/2.jpg',price:19990,rating:4.8,n:860,tags:['AMOLED','5 ATM'],desc:'Умные часы для спорта и сна.',opts:[['42 мм',0],['46 мм',2000]]},{id:'t3',t:'Смартфон Nova X',s:'256 ГБ · 120 Гц',cat:'Смартфоны',img:'img/3.jpg',price:79990,rating:4.9,n:540,tags:['256 ГБ','5G'],desc:'Флагманский смартфон с отличной камерой.',opts:[['256 ГБ',0],['512 ГБ',15000]],adds:[['Защитное стекло',1490],['Страховка',4990]]},{id:'t4',t:'Ноутбук Air 14',s:'16 ГБ · 512 ГБ',cat:'Ноутбуки',img:'img/4.jpg',price:119990,rating:4.9,n:320,tags:['14 дюймов','18 ч работы'],desc:'Тонкий ноутбук для работы и учёбы.',adds:[['Чехол',2990]]},{id:'t5',t:'Наушники Buds',s:'Беспроводные · кейс',cat:'Аудио',img:'img/5.jpg',price:9990,rating:4.8,n:2100,tags:['Кейс','IPX4'],desc:'Лёгкие наушники на каждый день.',badge:'−23%',old:12990},{id:'t6',t:'Клавиатура Mech',s:'Механическая · подсветка',cat:'Аксессуары',img:'img/6.jpg',price:8990,rating:4.8,n:410,tags:['Механика','Тихие свитчи'],desc:'Тактильная клавиатура для работы.'},{id:'t7',t:'Дрон Sky Mini',s:'4K · 30 минут полёта',cat:'Фото',img:'img/7.jpg',price:49990,rating:4.7,n:180,tags:['4K','249 г'],desc:'Компактный дрон без регистрации.'},{id:'t8',t:'Камера Frame',s:'Беззеркальная · 24 Мп',cat:'Фото',img:'img/8.jpg',price:89990,rating:4.9,n:140,tags:['24 Мп','4K видео'],desc:'Камера для блога и путешествий.',badge:'Новинка'}],
+bookings:[{t:'Наушники Aura Pro',w:'сегодня 14:00–16:00',st:'Курьер выехал',img:'img/1.jpg',d:'14',m:'дек'},{t:'Часы Pulse 3',w:'в ноябре · рассрочка 0%',st:'Получен',done:true,img:'img/2.jpg'},{t:'Клавиатура Mech',w:'в октябре',st:'Получен',done:true,img:'img/6.jpg'}],
+club:{since:'клиент с 2024',k:'Volt ID',level:'Pro',pts:'4 200 баллов',next:'до Elite 5 800',pct:42,note:'Расширенная гарантия и ранний доступ к новинкам'},
+perks:[['shield','Гарантия','Здесь хранятся чеки и гарантийные талоны всех покупок','3 устройства'],['card','Рассрочка 0%','Здесь клиент оформит рассрочку без переплаты за 2 минуты','до 24 месяцев']],
+pushes:[['Volt Store','Наушники из избранного подешевели на 3 000 ₽']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

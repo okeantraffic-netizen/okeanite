@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Maison Noir — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#fff;--surface:#f4f4f2;--surface2:#e6e6e3;--ink:#0a0a0a;--mut:#6b6b6b;--line:rgba(0,0,0,.08);--acc:#0a0a0a;--on:#fff;--r:0px;--rs:0px;--fh:"Bodoni Moda",serif;--fb:Inter,sans-serif;--hw:500;--hls:-.01em;--btnr:0;--clubbg:linear-gradient(135deg,#1a1a1a,#000);--promobg:#0a0a0a;--promoink:#fff}
+#sp .lg{font-size:40px;letter-spacing:.18em;text-transform:uppercase}.c .im{aspect-ratio:3/4}.c{width:190px}
+.ed{font:500 11px/1 Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.chip{border-radius:0;background:transparent;border:1px solid var(--ink);font-size:12px;letter-spacing:.1em;text-transform:uppercase}.chip.on{background:var(--ink);color:#fff}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Maison Noir',logo:'MAISON NOIR',tagline:'одежда и аксессуары · Москва',pushIcon:'MN',cur:'₽',rate:1,mode:'cart',card:'top',catStyle:'cards',catTitle:'Каталог',catWord:'вещей',eta:'доставка завтра',delivery:'бесплатно от 10 000 ₽',
+okBtn:'Мои заказы',bkTitle:'Заказы',addLabel:'В корзину',optLbl:'Размер',addLbl:'Добавить',likeMsg:'Добавили в вишлист — сообщим о скидке',
+nav:[{id:'home',label:'Главная',icon:'home'},{id:'catalog',label:'Каталог',icon:'grid'},{id:'bookings',label:'Заказы',icon:'bag'},{id:'profile',label:'Профиль',icon:'user'}],
+top:'<div style="flex:1" class="ed">Новая коллекция · зима</div><button class="ib" data-push="Maison Noir|В вашем вишлисте пальто Noir — сегодня −20%"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>',
+home:[{type:'html',html:'<h1 class="h" style="font-size:46px;margin:8px 0 0;font-style:italic">Тихая<br>роскошь</h1><p class="mut" style="margin:6px 0 0">Капсула из 12 вещей, которые сочетаются между собой</p>'},
+ {type:'hero',img:'img/5.jpg',k:'лукбук',t:'Тренч Sable',s:'Итальянский хлопок, двубортный крой',cta:'Смотреть',open:'w5'},
+ {type:'chips',items:['Все','Верхняя одежда','Трикотаж','Сумки','Обувь']},
+ {type:'hcards',title:'Бестселлеры',more:'catalog',ids:['w1','w2','w3','w4'],style:'top'},
+ {type:'promo',k:'примерка дома',t:'Привезём 3 размера',s:'оплачиваете только то, что подошло',img:'img/6.jpg',push:'Maison Noir|Курьер с примеркой приедет завтра 12:00–15:00'},
+ {type:'list',title:'Новинки недели',ids:['w6','w7','w8']}],
+items:[{id:'w1',t:'Пальто Noir',s:'Шерсть 90% · миди',cat:'Верхняя одежда',img:'img/1.jpg',price:38900,rating:4.9,n:214,tags:['Шерсть','Миди','Подкладка'],desc:'Чёрное пальто прямого кроя, которое носят годами.',badge:'Хит',opts:[['XS',0],['S',0],['M',0],['L',0]]},{id:'w2',t:'Свитер Crème',s:'Кашемир и шерсть',cat:'Трикотаж',img:'img/2.jpg',price:14900,rating:4.8,n:176,tags:['Кашемир','Оверсайз'],desc:'Мягкий свитер косой вязки молочного цвета.',opts:[['S',0],['M',0],['L',0]]},{id:'w3',t:'Сумка Minimal',s:'Кожа · одно отделение',cat:'Сумки',img:'img/3.jpg',price:24500,rating:4.9,n:98,tags:['Натуральная кожа','Ремень'],desc:'Сумка без логотипов: помещается ноутбук 13 дюймов.',badge:'Новинка'},{id:'w4',t:'Кеды Blanc',s:'Кожа · белые',cat:'Обувь',img:'img/4.jpg',price:12900,rating:4.7,n:302,tags:['Кожа','Ортопедическая стелька'],desc:'Белые кеды на каждый день.',badge:'−20%',old:15900,opts:[['37',0],['38',0],['39',0],['40',0]]},{id:'w5',t:'Тренч Sable',s:'Итальянский хлопок',cat:'Верхняя одежда',img:'img/5.jpg',price:32900,rating:4.9,n:88,tags:['Хлопок','Двубортный'],desc:'Классический тренч песочного цвета.',opts:[['XS',0],['S',0],['M',0]]},{id:'w6',t:'Рубашка Silk',s:'Шёлк · молочная',cat:'Трикотаж',img:'img/6.jpg',price:11900,rating:4.8,n:64,tags:['Шёлк'],desc:'Шёлковая рубашка свободного кроя.',opts:[['S',0],['M',0]]},{id:'w7',t:'Брюки Wide',s:'Шерсть · широкие',cat:'Верхняя одежда',img:'img/7.jpg',price:13900,rating:4.8,n:71,tags:['Высокая посадка'],desc:'Широкие брюки со стрелками, лоферы — отдельно.',opts:[['S',0],['M',0],['L',0]],adds:[['Лоферы',15900]]},{id:'w8',t:'Кольца Argent',s:'Серебро 925 · набор из 3',cat:'Аксессуары',img:'img/8.jpg',price:6900,rating:4.9,n:140,tags:['Серебро 925'],desc:'Тонкие кольца, которые носят вместе.'}],
+bookings:[{t:'Заказ №2041',w:'завтра 12:00–15:00 · примерка',st:'Курьер в пути',img:'img/1.jpg',d:'14',m:'дек'},{t:'Заказ №1988',w:'2 вещи · свитер, кеды',st:'Получен',done:true,img:'img/2.jpg'},{t:'Возврат №77',w:'брюки Wide · размер M',st:'Деньги вернули',done:true,img:'img/7.jpg'}],
+club:{since:'клиент с 2024',k:'Noir Club',level:'Black',pts:'7 400 баллов',next:'до Private 2 600',pct:74,note:'Ранний доступ к коллекциям и закрытые распродажи'},
+perks:[['ruler','Мои размеры','Здесь клиент сохранит параметры — приложение подберёт размер','M · 38'],['heart','Вишлист','Здесь будут сохранённые вещи и уведомления о скидке','6 вещей']],
+pushes:[['Maison Noir','Пальто из вашего вишлиста — −20% до воскресенья']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>

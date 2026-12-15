@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Grain — демо приложения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>:root{--bg:#f3ede4;--surface:#e9e0d3;--surface2:#dccfbd;--ink:#2b1d14;--mut:#7a6656;--acc:#2b1d14;--on:#f3ede4;--r:20px;--rs:14px;--fh:Fraunces,serif;--fb:"DM Sans",sans-serif;--hw:700;--hls:-.02em;--clubbg:linear-gradient(135deg,#6b4a33,#2b1d14);--promobg:#2b1d14;--promoink:#f3ede4}
+#sp .lg{font-size:52px}.c .im{aspect-ratio:1}.c{width:180px}</style>
+<script>window.DEMO_GUARD={msg:'В вашем приложении здесь будет полный раздел'};</script>
+<script src="../demo-guard.js"></script>
+</head><body>
+<script>window.APP={name:'Grain',logo:'grain.',tagline:'specialty coffee · Казань',pushIcon:'G',cur:'₽',rate:1,mode:'cart',card:'top',catStyle:'list',catTitle:'Меню',catWord:'позиций',eta:'готово через 7 минут',delivery:'самовывоз',
+okBtn:'Мои заказы',bkTitle:'Заказы',addLabel:'Добавить',optLbl:'Объём',addLbl:'Добавки',likeMsg:'Сохранили как «мой кофе»',
+nav:[{id:'home',label:'Главная',icon:'home'},{id:'catalog',label:'Меню',icon:'cup'},{id:'bookings',label:'Заказы',icon:'clock'},{id:'profile',label:'Карта',icon:'card'}],
+top:'<div style="flex:1"><small class="mut">Самовывоз без очереди</small><br><b>Grain · Баумана, 44 ▾</b></div><button class="ib" data-push="Grain|Ваш латте готов — заберите на стойке у окна"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>',
+home:[{type:'html',html:'<h1 class="h" style="font-size:42px;margin:6px 0 0">Доброе утро.</h1><p class="mut" style="margin:6px 0 0">Закажите по пути — заберёте без очереди через 7 минут</p>'},
+ {type:'next',k:'ваш обычный',t:'Флэт уайт · 300 мл',s:'овсяное молоко · без сахара',cta:'Повторить',open:'g2'},
+ {type:'stats',items:[['7 мин','готовим'],['8 из 10','кофе до подарка'],['0','очередей']]},
+ {type:'hcards',title:'Сейчас пьют',more:'catalog',ids:['g1','g3','g8','g4'],style:'top'},
+ {type:'promo',k:'с 8 до 10 утра',t:'Круассан за 1 ₽',s:'к любому кофе 300 мл',img:'img/4.jpg',push:'Grain|Утренний круассан за 1 ₽ уже в меню'},
+ {type:'list',title:'К кофе',ids:['g6','g4']}],
+items:[{id:'g1',t:'Латте',s:'Двойной эспрессо и молоко',cat:'Кофе',img:'img/1.jpg',price:290,rating:4.9,n:1840,tags:['Двойной шот','Арабика'],desc:'Классический латте с рисунком.',badge:'Хит',opts:[['250 мл',0],['350 мл',60]],adds:[['Овсяное молоко',60],['Сироп',40]]},{id:'g2',t:'Флэт уайт',s:'Больше кофе, меньше молока',cat:'Кофе',img:'img/2.jpg',price:270,rating:4.9,n:1210,tags:['Крепкий'],desc:'Для тех, кто любит вкус кофе.',opts:[['250 мл',0],['300 мл',40]],adds:[['Овсяное молоко',60]]},{id:'g3',t:'Айс латте',s:'Со льдом',cat:'Холодное',img:'img/3.jpg',price:320,rating:4.8,n:760,tags:['Лёд','Освежает'],desc:'Холодный латте на жаркий день.',adds:[['Карамель',40]]},{id:'g4',t:'Круассан',s:'Сливочное масло',cat:'Выпечка',img:'img/4.jpg',price:190,rating:4.9,n:980,tags:['Свежий'],desc:'Печём каждое утро в 7:00.'},{id:'g5',t:'Фильтр-кофе дня',s:'Эфиопия · ягоды',cat:'Кофе',img:'img/5.jpg',price:250,rating:4.8,n:330,tags:['Альтернатива'],desc:'Обжарщик рассказывает о сорте в карточке.'},{id:'g6',t:'Баскский чизкейк',s:'Кусок',cat:'Десерты',img:'img/6.jpg',price:340,rating:5.0,n:540,tags:['Домашний'],desc:'Нежный чизкейк с карамельной корочкой.',badge:'Новинка'},{id:'g7',t:'Зерно домой',s:'Колумбия · 250 г',cat:'Зерно',img:'img/7.jpg',price:890,rating:4.9,n:210,tags:['250 г','Помол на выбор'],desc:'Помолем под вашу кофеварку.',opts:[['Зерно',0],['Под турку',0],['Под фильтр',0]]},{id:'g8',t:'Матча латте',s:'Японская матча',cat:'Холодное',img:'img/8.jpg',price:330,rating:4.8,n:420,tags:['Без кофеина'],desc:'Церемониальная матча на овсяном молоке.'}],
+bookings:[{t:'Флэт уайт + круассан',w:'сегодня · готово в 8:42',st:'Готово, заберите',img:'img/2.jpg',d:'14',m:'дек'},{t:'Латте 350 мл',w:'вчера',st:'Получен',done:true,img:'img/1.jpg'},{t:'Зерно Колумбия',w:'на прошлой неделе',st:'Получен',done:true,img:'img/7.jpg'}],
+club:{since:'гость с 2025',k:'Карта Grain',level:'Regular',pts:'8 из 10 кофе',next:'10-й в подарок',pct:80,note:'Каждый 10-й кофе — бесплатно'},
+perks:[['cup','Мой кофе','Здесь сохранится любимый заказ — повтор в 1 касание','флэт уайт'],['gift','Подарить кофе','Здесь можно отправить кофе другу в Telegram','от 250 ₽']],
+pushes:[['Grain','Холодно сегодня — ваш флэт уайт готов за 7 минут ☕']]};</script>
+<script src="../kit/kit.js"></script>
+</body></html>
