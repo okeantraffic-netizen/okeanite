@@ -136,7 +136,7 @@ def money(n):
 # ---------- бот ----------
 BOT_DESC = ("Telegram-приложения и реклама для бизнеса.\n\n"
             "1. Нажмите «Старт» внизу.\n"
-            "2. Откройте витрину кнопкой «Открыть Okeanite».\n"
+            "2. Откройте приложение кнопкой «Открыть Okeanite».\n"
             "3. Смотрите 23 живых примера, соберите приложение на своих фото и узнайте цену.\n\n"
             "Бесплатно и без обязательств.")
 BOT_ABOUT = "Telegram-приложения и реклама для салонов, вилл, ресторанов и проката. Примеры и цена — внутри."
@@ -226,7 +226,7 @@ async def bot_loop():
                         await ref_opened(ref)
                 url = APP_URL + (f"/?src={urllib.parse.quote(src)}" if src else "/")
                 await tg("sendMessage", chat_id=chat,
-                         text="Okeanite — Telegram-приложения и реклама для бизнеса.\nНажмите кнопку, чтобы открыть витрину 👇",
+                         text="Okeanite — Telegram-приложения и реклама для бизнеса.\nНажмите кнопку, чтобы открыть приложение 👇",
                          reply_markup={"inline_keyboard": [[{"text": "Открыть Okeanite", "web_app": {"url": url}}]]})
         except asyncio.CancelledError:
             raise
