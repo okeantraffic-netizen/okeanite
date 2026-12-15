@@ -1,0 +1,17 @@
+services:
+  okeanite:
+    build: .
+    container_name: okeanite
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/data
+      - ./site:/app/site:ro
+    mem_limit: 256m
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
+    name: ${CADDY_NET}
