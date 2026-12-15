@@ -134,6 +134,12 @@ def money(n):
     return "$" + f"{int(n):,}".replace(",", " ")
 
 # ---------- бот ----------
+BOT_DESC = ("Telegram-приложения и реклама для бизнеса.\n\n"
+            "1. Нажмите «Старт» внизу.\n"
+            "2. Откройте витрину кнопкой «Открыть Okeanite».\n"
+            "3. Смотрите 23 живых примера, соберите приложение на своих фото и узнайте цену.\n\n"
+            "Бесплатно и без обязательств.")
+BOT_ABOUT = "Telegram-приложения и реклама для салонов, вилл, ресторанов и проката. Примеры и цена — внутри."
 http: ClientSession | None = None
 
 async def tg(method, **payload):
@@ -190,6 +196,8 @@ async def bot_loop():
     if not BOT_USER:
         me = await tg("getMe")
         BOT_USER = ((me or {}).get("result") or {}).get("username", "")
+    await tg("setMyDescription", description=BOT_DESC)
+    await tg("setMyShortDescription", short_description=BOT_ABOUT)
     if APP_URL:
         await tg("setChatMenuButton", menu_button={"type": "web_app", "text": "Okeanite", "web_app": {"url": APP_URL}})
     off = 0
