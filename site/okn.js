@@ -12,6 +12,8 @@
   const ev = (t, d) => { if (!apiOk) return; q.push({ t, d: d || {}, ts: now() }); if (q.length > 30) flush(); };
   const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ init: init(), sid }, body)) })
     .then(r => r.ok ? r.json() : { ok: false }).catch(() => ({ ok: false }));
+  window.oknApi = { post: (p, b) => post(p, b), ev: (t, d) => ev(t, d), tg: () => !!init() && apiOk, live: () => apiOk };
+  document.addEventListener('okn:tool', e => ev('tool', e.detail || {}));
   function flush(beacon) {
     if (!apiOk || !q.length) return;
     const evs = q.splice(0, 40), body = JSON.stringify({ init: init(), sid, evs });
@@ -31,7 +33,7 @@
   ev('open', { src });
 
   /* --- вкладки --- */
-  const VN = { home: 'Главная', demo: 'Приложения', why: 'Функции', build: 'Цена', svc: 'Реклама', start: 'Кабинет', bonus: 'Бонусы', admin: 'Админка' };
+  const VN = { home: 'Главная', demo: 'Приложения', why: 'Функции', tools: 'Полезное', build: 'Цена', svc: 'Реклама', start: 'Кабинет', bonus: 'Бонусы', admin: 'Админка' };
   let lastView = '';
   const onView = () => { const v = (location.hash || '#home').slice(1).split('=')[0] || 'home'; if (v !== lastView && VN[v] && v !== 'admin') { lastView = v; ev('view', { v, name: VN[v] }); } };
   addEventListener('hashchange', onView);
@@ -98,10 +100,10 @@
   /* --- заметные кнопки --- */
   document.addEventListener('click', e => {
     const b = e.target.closest('button.btn, a.btn, [data-gen], [data-cabgo]');
-    if (!b || b.closest('#oknA,#gen,#lead,#v-bonus') || b.matches('[data-gen],[data-go]')) return;
+    if (!b || b.closest('#oknA,#gen,#lead,#v-bonus,#v-tools') || b.matches('[data-gen],[data-go]')) return;
     const label = (b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48);
     if (label) ev('click', { label });
-  });
+  }, true);
 
 
   /* ================= БОНУСЫ (рекомендации) ================= */
@@ -260,6 +262,8 @@ ${r.rows.length ? r.rows.map(x => `<button class="ld" data-c="${esc(x.id)}"><spa
       else if (e.t === 'photos') { t = 'Загрузил(а) фото: ' + (d.n || 0); }
       else if (e.t === 'logo') { t = 'Загрузил(а) логотип'; }
       else if (e.t === 'click') { t = 'Нажал(а) «' + (d.label || '') + '»'; }
+      else if (e.t === 'tool') { const k = d.k; t = k === 'plan' ? 'Составил(а) контент-план' : ({ oplan: 'Открыл(а) контент-план', ohooks: 'Смотрел(а) хуки для рилс', otexts: 'Смотрел(а) тексты акций', copy: 'Скопировал(а) текст', copyplan: 'Скопировал(а) контент-план', text: 'Листал(а) тексты' }[k] || 'Полезное'); s = k === 'plan' ? [d.n, d.g].filter(Boolean).join(' · ') : ''; hot = k === 'plan'; }
+      else if (e.t === 'plansent') { t = 'Отправил(а) себе контент-план'; s = (d.title || '') + (d.remind ? ' · напоминания в ' + d.hour + ':00' : ''); hot = true; }
       else if (e.t === 'payout') { t = 'Запросил(а) бонус ' + (d.how || ''); s = d.sum ? usd2(d.sum) : ''; hot = true; }
       else if (e.t === 'lead') { t = 'Оставил(а) заявку'; s = { constructor: 'из конструктора', form: 'на концепт' }[d.kind] || ''; hot = true; }
       else return;

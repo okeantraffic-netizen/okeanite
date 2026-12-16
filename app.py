@@ -39,6 +39,9 @@ def init_db():
         CREATE INDEX IF NOT EXISTS ev_c ON events(client_id, ts);
         CREATE TABLE IF NOT EXISTS leads(
           id INTEGER PRIMARY KEY AUTOINCREMENT, client_id TEXT, ts INTEGER, kind TEXT, data TEXT);
+        CREATE TABLE IF NOT EXISTS plans(
+          client_id TEXT PRIMARY KEY, tg_id INTEGER, title TEXT, days TEXT, start TEXT,
+          remind INTEGER DEFAULT 1, hour INTEGER DEFAULT 10, tz INTEGER DEFAULT 420, last_day TEXT DEFAULT '', ts INTEGER);
         CREATE TABLE IF NOT EXISTS rewards(
           id INTEGER PRIMARY KEY AUTOINCREMENT, referrer TEXT, friend TEXT UNIQUE, order_sum INTEGER,
           amount INTEGER, status TEXT DEFAULT 'due', ts INTEGER, paid_ts INTEGER);
@@ -95,6 +98,11 @@ def describe(t, d):
     if t == "logo": return "Загрузил(а) логотип"
     if t == "click": return f"Нажал(а) «{d.get('label', '')}»"
     if t == "lead": return "Оставил(а) заявку"
+    if t == "tool":
+        k = d.get("k")
+        if k == "plan": return f"Составил(а) контент-план · {d.get('n', '')} · {d.get('g', '')}"
+        return {"oplan": "Открыл(а) контент-план", "ohooks": "Смотрел(а) хуки для рилс", "otexts": "Смотрел(а) тексты акций", "copy": "Скопировал(а) текст", "copyplan": "Скопировал(а) контент-план", "text": "Листал(а) тексты"}.get(k, "Полезное")
+    if t == "plansent": return f"Отправил(а) себе контент-план · {d.get('title', '')}" + (f" · напоминания в {d.get('hour')}:00" if d.get('remind') else "")
     if t == "payout": return f"Запросил(а) бонус {d.get('how', '')}"
     if t == "bonus": return "Вкладка «Бонусы»"
     return t
@@ -145,6 +153,7 @@ http: ClientSession | None = None
 async def tg(method, **payload):
     if not BOT_TOKEN or http is None:
         return None
+    payload = {k: v for k, v in payload.items() if v is not None}
     try:
         async with http.post(f"https://api.telegram.org/bot{BOT_TOKEN}/{method}", json=payload) as r:
             j = await r.json()
@@ -204,11 +213,17 @@ async def bot_loop():
     while True:
         try:
             async with http.get(f"https://api.telegram.org/bot{BOT_TOKEN}/getUpdates",
-                                params={"timeout": 50, "offset": off, "allowed_updates": json.dumps(["message"])},
+                                params={"timeout": 50, "offset": off, "allowed_updates": json.dumps(["message", "callback_query"])},
                                 timeout=ClientTimeout(total=70)) as r:
                 j = await r.json()
             for u in j.get("result", []):
                 off = u["update_id"] + 1
+                if u.get("callback_query"):
+                    try:
+                        await on_callback(u["callback_query"])
+                    except Exception as e:
+                        log.warning("callback: %s", e)
+                    continue
                 m = u.get("message") or {}
                 txt = (m.get("text") or "").strip()
                 chat = (m.get("chat") or {}).get("id")
@@ -239,6 +254,82 @@ async def ref_opened(ref):
         await tg("sendMessage", chat_id=ref["tg_id"], parse_mode="HTML",
                  text="🎁 <b>По вашей ссылке перешёл новый человек</b>\nКогда он оставит заявку и оплатит заказ, бонус начислится вам.")
 
+# ---------- контент-план: отправка в чат и напоминания ----------
+def plan_chunks(title, days):
+    head = f"📅 <b>Ваш контент-план · {esc(title)}</b>\n\n"
+    out, cur = [], head
+    for d in days:
+        line = f"<b>{esc(d.get('n'))} {esc(d.get('w'))}</b> · {esc(d.get('f'))}\n{esc(d.get('t'))}\n<i>{esc(d.get('h'))}</i>\n\n"
+        if len(cur) + len(line) > 3800:
+            out.append(cur); cur = ""
+        cur += line
+    out.append(cur + "Весь план сохранён в этом чате ↑")
+    return out
+
+def plan_kb(remind):
+    row = [{"text": "Открыть «Полезное»", "web_app": {"url": APP_URL + "/#tools"}}] if APP_URL else []
+    row2 = [{"text": "Отключить напоминания" if remind else "Включить напоминания", "callback_data": "poff" if remind else "pon"}]
+    return {"inline_keyboard": [r for r in (row, row2) if r]}
+
+async def on_callback(cq):
+    data = cq.get("data") or ""
+    fr = cq.get("from") or {}
+    uid = fr.get("id")
+    msg = cq.get("message") or {}
+    note = ""
+    if uid and data in ("poff", "pon"):
+        on = 1 if data == "pon" else 0
+        with db() as c:
+            c.execute("UPDATE plans SET remind=? WHERE tg_id=?", (on, uid))
+        note = "Напоминания включены" if on else "Напоминания отключены"
+        if msg.get("message_id"):
+            await tg("editMessageReplyMarkup", chat_id=msg["chat"]["id"], message_id=msg["message_id"], reply_markup=plan_kb(on))
+    elif data == "pdone":
+        note = "Отлично! Так держать 💪"
+        if msg.get("message_id"):
+            kb = {"inline_keyboard": [[{"text": "✓ Сделано", "callback_data": "noop"}]]}
+            await tg("editMessageReplyMarkup", chat_id=msg["chat"]["id"], message_id=msg["message_id"], reply_markup=kb)
+    await tg("answerCallbackQuery", callback_query_id=cq.get("id"), text=note)
+
+async def remind_loop():
+    """Раз в минуту: у кого включены напоминания и наступил их час — шлём тему дня."""
+    import datetime as dt
+    while True:
+        await asyncio.sleep(60)
+        try:
+            now = dt.datetime.utcnow()
+            with db() as c:
+                rows = c.execute("SELECT * FROM plans WHERE remind=1").fetchall()
+            for r in rows:
+                loc = now + dt.timedelta(minutes=r["tz"] or 0)
+                today = loc.date().isoformat()
+                if loc.hour != r["hour"] or r["last_day"] == today:
+                    continue
+                days = json.loads(r["days"] or "[]")
+                idx = (loc.date() - dt.date.fromisoformat(r["start"])).days
+                with db() as c:
+                    c.execute("UPDATE plans SET last_day=? WHERE client_id=?", (today, r["client_id"]))
+                if idx < 0:
+                    continue
+                if idx >= len(days):
+                    with db() as c:
+                        c.execute("UPDATE plans SET remind=0 WHERE client_id=?", (r["client_id"],))
+                    kb = [[{"text": "Новый план", "web_app": {"url": APP_URL + "/#tools"}}], [{"text": "Отдать ведение", "web_app": {"url": APP_URL + "/#start"}}]] if APP_URL else []
+                    await tg("sendMessage", chat_id=r["tg_id"], parse_mode="HTML",
+                             text="🎉 <b>План на месяц закончился!</b>\nМожно составить новый — или отдать ведение специалисту.",
+                             reply_markup={"inline_keyboard": kb} if kb else None)
+                    continue
+                d = days[idx]
+                txt = (f"☀️ <b>Сегодня по плану · {esc(d.get('f'))}</b>\n{esc(d.get('t'))}\n\n"
+                       f"<b>Как снять:</b> {esc(d.get('h'))}\n\n<i>День {idx + 1} из {len(days)}</i>")
+                kb = {"inline_keyboard": [[{"text": "Готово ✓", "callback_data": "pdone"}],
+                                          [{"text": "Хуки для рилс", "web_app": {"url": APP_URL + "/#tools"}}] if APP_URL else [],
+                                          [{"text": "Отключить напоминания", "callback_data": "poff"}]]}
+                kb["inline_keyboard"] = [x for x in kb["inline_keyboard"] if x]
+                await tg("sendMessage", chat_id=r["tg_id"], parse_mode="HTML", text=txt, reply_markup=kb)
+        except Exception as e:
+            log.warning("remind: %s", e)
+
 async def nolead_loop():
     """Раз в минуту: кто собирал приложение, но заявку не оставил — один пуш админу."""
     while True:
@@ -260,8 +351,8 @@ async def nolead_loop():
 
 # ---------- API ----------
 async def read_json(req):
-    if req.content_length and req.content_length > 20000:
-        raise web.HTTPRequestEntityTooLarge(max_size=20000, actual_size=req.content_length)
+    if req.content_length and req.content_length > 40000:
+        raise web.HTTPRequestEntityTooLarge(max_size=40000, actual_size=req.content_length)
     try:
         return await req.json()
     except Exception:
@@ -404,6 +495,44 @@ async def api_ref(req):
         st = ref_stats(c, cid)
     link = f"https://t.me/{BOT_USER}?start=r_{code}" if BOT_USER and code else ""
     return web.json_response({"ok": True, "tg": True, "link": link, "pct": REF_PCT, "fpct": FRIEND_PCT, **st})
+
+async def api_tool(req):
+    b = await read_json(req)
+    cid, tg_id, name, username, start = ident(b)
+    if not tg_id:
+        return web.json_response({"ok": False, "tg": False})
+    if b.get("a") != "plan":
+        return web.json_response({"ok": False}, status=400)
+    import datetime as dt
+    days = []
+    for d in (b.get("days") or [])[:31]:
+        if isinstance(d, dict):
+            days.append({k: str(d.get(k, ""))[:220] for k in ("n", "w", "f", "t", "h")})
+    if not days:
+        return web.json_response({"ok": False}, status=400)
+    title = str(b.get("title", ""))[:80]
+    try:
+        hour = max(0, min(23, int(b.get("hour", 10))))
+        tz = max(-720, min(840, int(b.get("tz", 420))))
+    except Exception:
+        hour, tz = 10, 420
+    remind = 1 if b.get("remind") else 0
+    now = int(time.time())
+    startd = ((dt.datetime.utcnow() + dt.timedelta(minutes=tz)).date() + dt.timedelta(days=1)).isoformat()
+    with db() as c:
+        touch(c, cid, tg_id, name, username, start, now)
+        c.execute("INSERT OR REPLACE INTO plans(client_id,tg_id,title,days,start,remind,hour,tz,last_day,ts) VALUES(?,?,?,?,?,?,?,?,'',?)",
+                  (cid, tg_id, title, json.dumps(days, ensure_ascii=False), startd, remind, hour, tz, now))
+        c.execute("INSERT INTO events(client_id,ts,type,data) VALUES(?,?,?,?)", (cid, now, "plansent", json.dumps({"title": title, "remind": remind, "hour": hour}, ensure_ascii=False)))
+        c.execute("UPDATE clients SET last_action=? WHERE id=?", (f"Отправил(а) себе контент-план · {title}", cid))
+    parts = plan_chunks(title, days)
+    for i, t in enumerate(parts):
+        r = await tg("sendMessage", chat_id=tg_id, parse_mode="HTML", text=t, reply_markup=plan_kb(remind) if i == len(parts) - 1 else None)
+        if not (r or {}).get("ok", True) is True and i == 0:
+            return web.json_response({"ok": False})
+    if remind:
+        await tg("sendMessage", chat_id=tg_id, text=f"⏰ Напоминания включены: каждый день в {hour}:00 пришлю тему дня и подсказку, что снять. Начинаем завтра.")
+    return web.json_response({"ok": True})
 
 def admin_of(b):
     u = check_init(b.get("init", ""), max_age=2 * 86400)
@@ -548,7 +677,7 @@ async def health(req):
 async def on_start(app):
     global http
     http = ClientSession(timeout=ClientTimeout(total=20))
-    app["bg"] = [asyncio.create_task(bot_loop()), asyncio.create_task(nolead_loop())]
+    app["bg"] = [asyncio.create_task(bot_loop()), asyncio.create_task(nolead_loop()), asyncio.create_task(remind_loop())]
 
 async def on_stop(app):
     for t in app.get("bg", []):
@@ -563,6 +692,7 @@ def make_app():
     app.router.add_post("/api/lead", api_lead)
     app.router.add_post("/api/admin", api_admin)
     app.router.add_post("/api/ref", api_ref)
+    app.router.add_post("/api/tool", api_tool)
     app.router.add_get("/health", health)
     app.router.add_get("/", index)
     app.router.add_static("/", SITE, show_index=False, follow_symlinks=False)
