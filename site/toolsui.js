@@ -71,7 +71,8 @@
     const box = document.getElementById('tcprev'); if (!box) return;
     box.innerHTML = ''; slides.forEach((cv, i) => { cv.className = 'tcs'; cv.dataset.cs = i; box.appendChild(cv); });
   }
-  const colRow = () => `<div class="tcol">${T('Цвет')}: <button type="button" data-acc="" class="${!st.cacc ? 'on' : ''}" style="background:${C.STY[st.cst].acc}"></button>${pal.map(c => `<button type="button" data-acc="${c}" class="${st.cacc === c ? 'on' : ''}" style="background:${c}"></button>`).join('')}<small>${pal.length ? T('с ваших фото') : ''}</small></div>`;
+  const colRow = () => { const S = C.STY[st.cst] || C.STY.cream, sw = C.SW.filter(c => c !== S.acc && !pal.includes(c) && !(c === '#c8f169' && !S.dark)), b = c => `<button type="button" data-acc="${c}" class="${st.cacc === c ? 'on' : ''}" style="background:${c}"></button>`;
+    return `<div class="tcol"><span>${T('Цвет')}</span><button type="button" data-acc="" class="${!st.cacc ? 'on' : ''}" style="background:${S.acc}"></button>${pal.map(b).join('')}${pal.length ? `<small>${photos.length ? T('с ваших фото') : T('с фото')}</small><em></em>` : ''}${sw.map(b).join('')}</div>`; };
   function carScr() {
     const nk = nicheKey();
     let h = `${back}<div class="tk">${T('Карусель на ваших фото')}</div><h2 class="t tt">${T('Готовые слайды за минуту')}</h2>${whoSw()}`;
@@ -85,7 +86,7 @@
     }
     h += `<div class="tlab">${T('Ваши фото')} <small style="text-transform:none;letter-spacing:0;font-weight:500">${photos.length ? photos.length + ' ' + T('шт.') : T('пока примеры')}</small></div>
 <div class="tup2">${photos.map((p, i) => `<span style="background-image:url(${p.src})"><button type="button" data-rmph="${i}">✕</button></span>`).join('')}<label class="tadd">+<input type="file" accept="image/*" multiple data-photos hidden></label></div>
-<div class="tlab">${T('Стиль')}</div><div class="tsty">${Object.entries(C.STY).map(([k, v]) => `<button type="button" data-cst="${k}" class="${st.cst === k ? 'on' : ''}"><i style="background:${v.bg};${k === 'bold' ? 'border-bottom:4px solid #e0203a' : ''}"></i>${T(v.n)}</button>`).join('')}</div>
+<div class="tlab">${T('Стиль')} <small style="text-transform:none;letter-spacing:0;font-weight:500">${Object.keys(C.STY).length}</small></div><div class="tsty">${Object.entries(C.STY).map(([k, v]) => `<button type="button" data-cst="${k}" class="${st.cst === k ? 'on' : ''}"><i style="background:${v.bg};color:${v.ink};font:${v.serif.replace('{s}', v.wide || v.upper ? '22' : '27').replace(/"/g, "'")}">${v.upper ? 'АА' : 'Аа'}<b style="background:${v.acc}"></b></i>${T(v.n)}</button>`).join('')}</div>
 ${colRow()}
 <div class="tcprev" id="tcprev"><div class="tload">${T('Собираю слайды…')}</div></div>`;
     const live = api() && api().tg();

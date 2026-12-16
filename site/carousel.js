@@ -147,20 +147,30 @@ window.OKC = (function () {
   /* ---------- стили ---------- */
   const STY = {
     cream: { n: 'Крем', bg: '#f3ede6', ink: '#2b2420', sub: '#5b4d44', acc: '#9e7f6b', line: '#d9cbbf', serif: '500 {s}px "Cormorant Garamond"', body: '400 {s}px Manrope', tag: '700 {s}px Manrope', dark: false },
-    lux: { n: 'Тёмный люкс', bg: '#0e1517', ink: '#f5f1ea', sub: 'rgba(245,241,234,.82)', acc: '#7cc4cf', line: 'rgba(245,241,234,.18)', serif: '400 {s}px "Playfair Display"', body: '400 {s}px Manrope', tag: '600 {s}px Manrope', dark: true },
-    bold: { n: 'Контраст', bg: '#0b0b0c', ink: '#ffffff', sub: '#d6d6d6', acc: '#e0203a', line: '#2a2a2a', serif: '700 {s}px Oswald', body: '400 {s}px Manrope', tag: '700 {s}px Oswald', dark: true, upper: true }
+    paper: { n: 'Бумага', bg: '#f7f5f0', ink: '#151515', sub: '#55524d', acc: '#6f655c', line: '#dedad2', serif: '400 {s}px Prata', body: '400 {s}px Manrope', tag: '700 {s}px Manrope', dark: false },
+    vogue: { n: 'Журнал', bg: '#ebe5db', ink: '#1b1b1b', sub: '#4f4a44', acc: '#8c3b2a', line: '#d5ccbf', serif: '400 {s}px "Tenor Sans"', body: '400 {s}px Manrope', tag: '700 {s}px Manrope', dark: false, upper: true },
+    powder: { n: 'Пудра', bg: '#f3e4e1', ink: '#3a2426', sub: '#6d5154', acc: '#b26a70', line: '#e3cdca', serif: 'italic 500 {s}px Lora', body: '400 {s}px Manrope', tag: '700 {s}px Manrope', dark: false },
+    olive: { n: 'Олива', bg: '#e6e3d6', ink: '#23261d', sub: '#4d5242', acc: '#5f6b45', line: '#cfcbb9', serif: 'italic 500 {s}px "EB Garamond"', body: '400 {s}px Manrope', tag: '700 {s}px Manrope', dark: false },
+    lux: { n: 'Люкс', bg: '#0e1517', ink: '#f5f1ea', sub: 'rgba(245,241,234,.82)', acc: '#7cc4cf', line: 'rgba(245,241,234,.18)', serif: '400 {s}px "Playfair Display"', body: '400 {s}px Manrope', tag: '600 {s}px Manrope', dark: true },
+    mocha: { n: 'Мокко', bg: '#1f1714', ink: '#f3e9e2', sub: 'rgba(243,233,226,.82)', acc: '#d79c8a', line: 'rgba(243,233,226,.18)', serif: 'italic 500 {s}px "Cormorant Garamond"', body: '400 {s}px Manrope', tag: '600 {s}px Manrope', dark: true },
+    ocean: { n: 'Океан', bg: '#0b1622', ink: '#eef3f7', sub: 'rgba(238,243,247,.82)', acc: '#8fb6d9', line: 'rgba(238,243,247,.18)', serif: '300 {s}px Spectral', body: '400 {s}px Manrope', tag: '600 {s}px Manrope', dark: true },
+    graph: { n: 'Графит', bg: '#141414', ink: '#f2f2f2', sub: '#cfcfcf', acc: '#c8f169', line: '#2c2c2c', serif: '600 {s}px Unbounded', body: '400 {s}px Manrope', tag: '700 {s}px Manrope', dark: true, wide: true },
+    bold: { n: 'Контраст', bg: '#0b0b0c', ink: '#ffffff', sub: '#d6d6d6', acc: '#e0203a', line: '#2a2a2a', serif: '700 {s}px Oswald', body: '400 {s}px Manrope', tag: '700 {s}px Oswald', dark: true, upper: true },
+    sport: { n: 'Спорт', bg: '#0d0d0d', ink: '#ffffff', sub: '#d2d2d2', acc: '#ff6a2b', line: '#2a2a2a', serif: '700 {s}px Jost', body: '400 {s}px Manrope', tag: '700 {s}px Jost', dark: true, upper: true }
   };
+  /* общие цвета акцента — к цветам с фото клиента */
+  const SW = ['#e0203a', '#ff6a2b', '#b26a70', '#8c3b2a', '#5f6b45', '#3f7d6e', '#7cc4cf', '#4a6fa5', '#c8f169'];
   const W = 1080, H = 1350, M = 80;
   const F = (f, s) => f.replace('{s}', s);
 
-  function fontsReady() {
+  function fontsReady(style) {
     if (!document.getElementById('okcFonts')) {
       const l = document.createElement('link'); l.id = 'okcFonts'; l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Playfair+Display:wght@400&family=Oswald:wght@700&family=Manrope:wght@400;600;700&display=swap';
+      l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Playfair+Display:wght@400&family=Oswald:wght@700&family=Manrope:wght@400;600;700&family=Prata&family=Tenor+Sans&family=Lora:ital,wght@1,500&family=EB+Garamond:ital,wght@1,500&family=Spectral:wght@300&family=Unbounded:wght@600&family=Jost:wght@700&display=swap';
       document.head.appendChild(l);
     }
-    const list = ['500 80px "Cormorant Garamond"', '400 80px "Playfair Display"', '700 80px Oswald', '400 40px Manrope', '700 40px Manrope'];
-    return Promise.race([Promise.all(list.map(f => document.fonts.load(f, 'АБВабв').catch(() => null))), new Promise(r => setTimeout(r, 3500))]);
+    const S = STY[style] || STY.cream, list = [S.serif, S.body, S.tag, '700 {s}px Manrope'].map(f => F(f, 80));
+    return Promise.race([Promise.all(list.map(f => document.fonts.load(f, 'АБВабв 0123456789 AaZz «»—№%').catch(() => null))), new Promise(r => setTimeout(r, 3500))]);
   }
 
   /* ---------- цвет с фото ---------- */
@@ -267,7 +277,7 @@ window.OKC = (function () {
     return out;
   }
   async function render(tp, style, acc, photos, v) {
-    await fontsReady();
+    style = STY[style] ? style : 'cream'; await fontsReady(style);
     const S = STY[style];
     cover.acc = acc || S.acc; cover.mid = S.dark ? '#1c1c1c' : '#d9cbbf'; cover.bg = S.dark ? '#0b0b0b' : '#efe7de';
     return specs(tp, v).map(sp => slide(sp, S, acc || S.acc, photos, v));
@@ -277,5 +287,5 @@ window.OKC = (function () {
   async function demoPhotos(niche) {
     if (DEMO[niche]) { const [f, l] = DEMO[niche]; return (await Promise.all(l.map(n => loadImg(`apps/${f}/img/${n}.jpg`)))).filter(Boolean); } const f = (T[niche] || {}).ph || 'villa'; const out = []; if (f !== 'vs') for (const n of [1, 2, 4, 3, 5]) { const i = await loadImg(`apps/${f}/img/${n}.jpg`); if (i) out.push(i); }
     if (f === 'vs') { const b = await Promise.all(['b1', 'b2', 'b7', 'b8', 'b11', 'b9'].map(n => loadImg(`apps/vs/img/${n}.jpg`))); return b.filter(Boolean); } return out; }
-  return { T, STY, render, palette, loadImg, demoPhotos, specs };
+  return { T, STY, SW, fontsReady, render, palette, loadImg, demoPhotos, specs };
 })();
