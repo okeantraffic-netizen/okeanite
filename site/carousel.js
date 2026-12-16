@@ -178,10 +178,11 @@ window.OKC = (function () {
   }
 
   /* ---------- рисование ---------- */
-  function wrap(x, text, maxW) { const words = String(text).split(' '); const lines = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines; }
+  const typo = t => String(t).replace(/ — /g, '\u00a0— ').replace(/(^|[\s\u00a0])([а-яёА-ЯЁa-zA-Z0-9]{1,2}) /g, '$1$2\u00a0').replace(/(^|[\s\u00a0])([а-яёА-ЯЁa-zA-Z0-9]{1,2}) /g, '$1$2\u00a0');
+  function wrap(x, text, maxW) { const words = typo(text).split(' '); const lines = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines; }
   function text(x, str, font, color, px, top, maxW, lh, up) { x.font = font; x.fillStyle = color; x.textBaseline = 'alphabetic'; const s = up ? String(str).toUpperCase() : str; const lines = wrap(x, s, maxW); lines.forEach((l, i) => x.fillText(l, px, top + i * lh)); if (window.__okcDbg) { const fs = parseInt(font.match(/(\d+)px/)[1], 10); window.__okcDbg.push({ t: s.slice(0, 24), y0: top - fs * .78, y1: top + (lines.length - 1) * lh + fs * .22, x1: px + Math.max(...lines.map(l => x.measureText(l).width)) }); } return top + (lines.length - 1) * lh; }
   function fitText(x, str, fontTpl, size, minSize, maxW, maxLines, up) { let s = size; const t = up ? String(str).toUpperCase() : str; while (s > minSize) { x.font = F(fontTpl, s); const L = wrap(x, t, maxW); if (L.length <= maxLines && L.every(l => x.measureText(l).width <= maxW)) break; s -= 4; } return s; }
-  function cover(x, img, dx, dy, dw, dh, fx) { if (!img) { x.fillStyle = '#333'; x.fillRect(dx, dy, dw, dh); return; } const ir = img.width / img.height, r = dw / dh; let sw, sh, sx, sy; if (ir > r) { sh = img.height; sw = sh * r; sx = (img.width - sw) * (fx == null ? .5 : fx); sy = 0; } else { sw = img.width; sh = sw / r; sx = 0; sy = (img.height - sh) * .5; } x.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh); }
+  function cover(x, img, dx, dy, dw, dh, fx) { if (!img) { const g = x.createRadialGradient(dx + dw * .75, dy + dh * .2, 10, dx + dw * .5, dy + dh * .5, Math.max(dw, dh)); g.addColorStop(0, cover.acc || '#555'); g.addColorStop(.55, cover.mid || '#222'); g.addColorStop(1, cover.bg || '#111'); x.fillStyle = g; x.fillRect(dx, dy, dw, dh); return; } const ir = img.width / img.height, r = dw / dh; let sw, sh, sx, sy; if (ir > r) { sh = img.height; sw = sh * r; sx = (img.width - sw) * (fx == null ? .5 : fx); sy = 0; } else { sw = img.width; sh = sw / r; sx = 0; sy = (img.height - sh) * .5; } x.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh); }
   function rr(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
   function shade(x, y0, y1, dark) { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(8,10,12,0)'); g.addColorStop(1, dark ? 'rgba(8,10,12,.96)' : 'rgba(8,10,12,.9)'); x.fillStyle = g; x.fillRect(0, y0, W, y1 - y0); }
 
@@ -268,6 +269,7 @@ window.OKC = (function () {
   async function render(tp, style, acc, photos, v) {
     await fontsReady();
     const S = STY[style];
+    cover.acc = acc || S.acc; cover.mid = S.dark ? '#1c1c1c' : '#d9cbbf'; cover.bg = S.dark ? '#0b0b0b' : '#efe7de';
     return specs(tp, v).map(sp => slide(sp, S, acc || S.acc, photos, v));
   }
   function loadImg(src) { return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
