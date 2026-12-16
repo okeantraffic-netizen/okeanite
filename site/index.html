@@ -2801,7 +2801,7 @@ if(!('IntersectionObserver' in window)){start();return}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)start();else if(tm&&!done){clearInterval(tm);tm=null}}),{root,threshold:.9}).observe(box);
 })();
 </script>
-<script src="okn.js?8"></script>
+<script src="okn.js?9"></script>
 <style>
 #v-bonus .bnx{max-width:640px;margin:0 auto;padding-bottom:140px}
 .bn-rw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 6px}.bn-rw>div{border:1px solid var(--line);border-radius:18px;padding:14px}.bn-rw em{font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}.bn-rw b{display:block;font-size:30px;font-weight:300;letter-spacing:-.02em;margin:6px 0 4px}.bn-rw small{display:block;font-size:12px;color:var(--mut);line-height:1.4}
@@ -2875,6 +2875,23 @@ document.addEventListener('touchend',function(){el=null;md=null},{passive:true})
 .trow{display:flex;gap:8px;margin-top:10px}.trow .btn{flex:1;justify-content:center}
 nav .nnew{position:relative}nav .nnew:after{content:'';position:absolute;top:6px;right:calc(50% - 16px);width:7px;height:7px;border-radius:50%;background:#f4f2ee;box-shadow:0 0 0 2px #0a0a0a}
 </style>
-<script src="tools.js?1"></script><script src="toolsui.js?1"></script>
+<script src="tools.js?2"></script><script src="carousel.js?1"></script><script src="toolsui.js?2"></script>
+<style>
+.tcard.tnew{border-color:rgba(244,242,238,.45)}
+.tow{display:grid;grid-template-columns:1fr 1.4fr;gap:6px;margin-top:6px}.tow .tin{padding:11px 12px;font-size:14px}
+#tlroot>.tin{margin-top:6px}
+.tup2{display:flex;gap:8px;flex-wrap:wrap}.tup2 span{position:relative;width:64px;height:64px;border-radius:12px;background-size:cover;background-position:center;border:1px solid #333}
+.tup2 span button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#0a0a0a;border:1px solid #444;color:#ccc;font-size:11px;line-height:1}
+.tadd{width:64px;height:64px;border-radius:12px;border:1px dashed #555;display:grid;place-items:center;color:#999;font-size:26px;cursor:pointer;background:#111}
+.tsty{display:flex;gap:8px}.tsty button{flex:1;border:1px solid #333;border-radius:14px;padding:8px;font:500 12px var(--fb);color:#bbb;background:none}.tsty button.on{border-color:var(--ink);color:#fff}.tsty i{display:block;height:40px;border-radius:8px;margin-bottom:6px;border:1px solid #2a2a2a}
+.tcol{display:flex;gap:9px;align-items:center;margin-top:12px;font-size:12.5px;color:var(--mut)}.tcol button{width:28px;height:28px;border-radius:50%;border:2px solid #0a0a0a;box-shadow:0 0 0 1px #444;padding:0}.tcol button.on{box-shadow:0 0 0 2px var(--ink)}.tcol small{font-size:11.5px}
+.tcprev{display:flex;gap:8px;overflow-x:auto;margin:14px -2px 0;padding:2px 2px 6px;scrollbar-width:none;min-height:150px}.tcprev::-webkit-scrollbar{display:none}
+.tcs{width:116px!important;height:145px!important;border-radius:10px;flex:none;cursor:zoom-in;box-shadow:0 0 0 1px #222}
+.tload{font-size:13px;color:var(--mut);align-self:center}
+.tbig{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.94);display:flex;align-items:center}
+.tbs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;scrollbar-width:none}.tbs::-webkit-scrollbar{display:none}
+.tbs img{flex:none;width:100%;max-height:86vh;object-fit:contain;scroll-snap-align:center}
+.tbx{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;background:#1a1a1a;color:#fff;border:1px solid #333;z-index:2}
+</style>
 </body>
 </html>

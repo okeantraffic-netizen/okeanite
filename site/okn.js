@@ -262,7 +262,8 @@ ${r.rows.length ? r.rows.map(x => `<button class="ld" data-c="${esc(x.id)}"><spa
       else if (e.t === 'photos') { t = 'Загрузил(а) фото: ' + (d.n || 0); }
       else if (e.t === 'logo') { t = 'Загрузил(а) логотип'; }
       else if (e.t === 'click') { t = 'Нажал(а) «' + (d.label || '') + '»'; }
-      else if (e.t === 'tool') { const k = d.k; t = k === 'plan' ? 'Составил(а) контент-план' : ({ oplan: 'Открыл(а) контент-план', ohooks: 'Смотрел(а) хуки для рилс', otexts: 'Смотрел(а) тексты акций', copy: 'Скопировал(а) текст', copyplan: 'Скопировал(а) контент-план', text: 'Листал(а) тексты' }[k] || 'Полезное'); s = k === 'plan' ? [d.n, d.g].filter(Boolean).join(' · ') : ''; hot = k === 'plan'; }
+      else if (e.t === 'tool') { const k = d.k; t = k === 'plan' ? 'Составил(а) контент-план' : ({ oplan: 'Открыл(а) контент-план', ohooks: 'Смотрел(а) хуки для рилс', otexts: 'Смотрел(а) тексты акций', ocar: 'Открыл(а) генератор каруселей', carph: 'Загрузил(а) фото для карусели', carv: 'Листал(а) варианты карусели', cardl: 'Скачал(а) карусель', copy: 'Скопировал(а) текст', copyplan: 'Скопировал(а) контент-план', text: 'Листал(а) тексты' }[k] || 'Полезное'); s = k === 'plan' ? [d.n, d.g].filter(Boolean).join(' · ') : ''; hot = k === 'plan'; }
+      else if (e.t === 'carsent') { t = 'Отправил(а) себе карусель'; s = (d.title || '') + (d.n ? ' · слайдов: ' + d.n : ''); hot = true; }
       else if (e.t === 'plansent') { t = 'Отправил(а) себе контент-план'; s = (d.title || '') + (d.remind ? ' · напоминания в ' + d.hour + ':00' : ''); hot = true; }
       else if (e.t === 'payout') { t = 'Запросил(а) бонус ' + (d.how || ''); s = d.sum ? usd2(d.sum) : ''; hot = true; }
       else if (e.t === 'lead') { t = 'Оставил(а) заявку'; s = { constructor: 'из конструктора', form: 'на концепт' }[d.kind] || ''; hot = true; }

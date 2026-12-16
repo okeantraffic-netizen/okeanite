@@ -12,6 +12,7 @@ DB = os.environ.get("DB_PATH", "/data/okeanite.db")
 QUIET_MIN = int(os.environ.get("NOLEAD_MIN", "20"))  # через сколько минут сообщать «собирал, но не оставил заявку»
 REF_PCT = 10   # бонус пригласившему, % от первого заказа друга
 FRIEND_PCT = 5  # скидка другу на первый заказ, %
+TG_API = os.environ.get("TG_API", "https://api.telegram.org").rstrip("/")
 BOT_USER = os.environ.get("BOT_USERNAME", "").strip().lstrip("@")  # узнаём через getMe, если пусто
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -101,7 +102,8 @@ def describe(t, d):
     if t == "tool":
         k = d.get("k")
         if k == "plan": return f"Составил(а) контент-план · {d.get('n', '')} · {d.get('g', '')}"
-        return {"oplan": "Открыл(а) контент-план", "ohooks": "Смотрел(а) хуки для рилс", "otexts": "Смотрел(а) тексты акций", "copy": "Скопировал(а) текст", "copyplan": "Скопировал(а) контент-план", "text": "Листал(а) тексты"}.get(k, "Полезное")
+        return {"oplan": "Открыл(а) контент-план", "ohooks": "Смотрел(а) хуки для рилс", "otexts": "Смотрел(а) тексты акций", "ocar": "Открыл(а) генератор каруселей", "carph": "Загрузил(а) фото для карусели", "carv": "Листал(а) варианты карусели", "cardl": "Скачал(а) карусель", "carsent": "Отправил(а) себе карусель", "copy": "Скопировал(а) текст", "copyplan": "Скопировал(а) контент-план", "text": "Листал(а) тексты"}.get(k, "Полезное")
+    if t == "carsent": return f"Сделал(а) карусель · {d.get('title', '')} · слайдов: {d.get('n', '')}"
     if t == "plansent": return f"Отправил(а) себе контент-план · {d.get('title', '')}" + (f" · напоминания в {d.get('hour')}:00" if d.get('remind') else "")
     if t == "payout": return f"Запросил(а) бонус {d.get('how', '')}"
     if t == "bonus": return "Вкладка «Бонусы»"
@@ -155,7 +157,7 @@ async def tg(method, **payload):
         return None
     payload = {k: v for k, v in payload.items() if v is not None}
     try:
-        async with http.post(f"https://api.telegram.org/bot{BOT_TOKEN}/{method}", json=payload) as r:
+        async with http.post(f"{TG_API}/bot{BOT_TOKEN}/{method}", json=payload) as r:
             j = await r.json()
             if not j.get("ok"):
                 log.warning("tg %s: %s", method, j.get("description"))
@@ -212,7 +214,7 @@ async def bot_loop():
     off = 0
     while True:
         try:
-            async with http.get(f"https://api.telegram.org/bot{BOT_TOKEN}/getUpdates",
+            async with http.get(f"{TG_API}/bot{BOT_TOKEN}/getUpdates",
                                 params={"timeout": 50, "offset": off, "allowed_updates": json.dumps(["message", "callback_query"])},
                                 timeout=ClientTimeout(total=70)) as r:
                 j = await r.json()
@@ -534,6 +536,64 @@ async def api_tool(req):
         await tg("sendMessage", chat_id=tg_id, text=f"⏰ Напоминания включены: каждый день в {hour}:00 пришлю тему дня и подсказку, что снять. Начинаем завтра.")
     return web.json_response({"ok": True})
 
+async def tg_media(chat_id, imgs, caption=""):
+    """Отправить до 10 фото одним альбомом (multipart)."""
+    if not BOT_TOKEN or http is None:
+        return {"ok": True}
+    from aiohttp import FormData
+    fd = FormData()
+    fd.add_field("chat_id", str(chat_id))
+    media = []
+    for i, raw in enumerate(imgs):
+        media.append({"type": "photo", "media": f"attach://p{i}", **({"caption": caption} if i == 0 and caption else {})})
+        fd.add_field(f"p{i}", raw, filename=f"slide{i + 1}.jpg", content_type="image/jpeg")
+    fd.add_field("media", json.dumps(media, ensure_ascii=False))
+    try:
+        async with http.post(f"{TG_API}/bot{BOT_TOKEN}/sendMediaGroup", data=fd, timeout=ClientTimeout(total=90)) as r:
+            j = await r.json()
+            if not j.get("ok"):
+                log.warning("sendMediaGroup: %s", j.get("description"))
+            return j
+    except Exception as e:
+        log.warning("sendMediaGroup: %s", e)
+        return {"ok": False}
+
+async def api_carousel(req):
+    if req.content_length and req.content_length > 11 * 1024 * 1024:
+        return web.json_response({"ok": False, "err": "big"}, status=413)
+    try:
+        b = await req.json()
+    except Exception:
+        return web.json_response({"ok": False}, status=400)
+    cid, tg_id, name, username, start = ident(b)
+    if not tg_id:
+        return web.json_response({"ok": False, "tg": False})
+    import base64
+    imgs = []
+    for u in (b.get("imgs") or [])[:10]:
+        if isinstance(u, str) and u.startswith("data:image/jpeg;base64,"):
+            try:
+                raw = base64.b64decode(u.split(",", 1)[1], validate=True)
+            except Exception:
+                continue
+            if raw[:3] == b"\xff\xd8\xff" and len(raw) < 2_500_000:
+                imgs.append(raw)
+    if len(imgs) < 2:
+        return web.json_response({"ok": False}, status=400)
+    now = int(time.time())
+    title = str(b.get("title", ""))[:100]
+    with db() as c:
+        touch(c, cid, tg_id, name, username, start, now)
+        n = c.execute("SELECT COUNT(*) FROM events WHERE client_id=? AND type='carsent' AND ts>?", (cid, now - 86400)).fetchone()[0]
+        if n >= 15:
+            return web.json_response({"ok": False, "err": "limit"})
+        c.execute("INSERT INTO events(client_id,ts,type,data) VALUES(?,?,?,?)", (cid, now, "carsent", json.dumps({"title": title, "n": len(imgs)}, ensure_ascii=False)))
+        c.execute("UPDATE clients SET last_action=? WHERE id=?", (f"Сделал(а) карусель · {title}", cid))
+    r = await tg_media(tg_id, imgs, f"Ваша карусель · {title}\nСохраните фото и публикуйте в этом порядке.")
+    if not (r or {}).get("ok"):
+        return web.json_response({"ok": False})
+    return web.json_response({"ok": True})
+
 def admin_of(b):
     u = check_init(b.get("init", ""), max_age=2 * 86400)
     return u if u and int(u["id"]) in ADMIN_IDS else None
@@ -687,12 +747,13 @@ async def on_stop(app):
 
 def make_app():
     init_db()
-    app = web.Application(middlewares=[headers], client_max_size=64 * 1024)
+    app = web.Application(middlewares=[headers], client_max_size=12 * 1024 * 1024)
     app.router.add_post("/api/ev", api_ev)
     app.router.add_post("/api/lead", api_lead)
     app.router.add_post("/api/admin", api_admin)
     app.router.add_post("/api/ref", api_ref)
     app.router.add_post("/api/tool", api_tool)
+    app.router.add_post("/api/carousel", api_carousel)
     app.router.add_get("/health", health)
     app.router.add_get("/", index)
     app.router.add_static("/", SITE, show_index=False, follow_symlinks=False)
