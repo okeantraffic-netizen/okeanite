@@ -1,6 +1,10 @@
 /* Переключатель RU / EN: переводит видимые тексты витрины, в том числе появляющиеся позже. */
 (function(){
 const EN = {
+"Примеры":"Examples",
+"▶ Попробовать":"▶ Try it",
+"Это не картинки — каждое приложение открывается и работает. Попробуйте записаться, оплатить, получить бонус.":"These aren't pictures — every app opens and works. Try booking, paying, earning a bonus.",
+"Что умеет приложение. Нажмите на функцию — откроется живой пример.":"What an app can do. Tap a feature to open a live example.",
 "Порекомендуйте нас — получите бонус":"Recommend us — get a bonus",
 "Вам":"You",
 "Другу":"Your friend",

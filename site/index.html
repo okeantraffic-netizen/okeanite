@@ -200,7 +200,9 @@ nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;st
 @media(max-width:520px){#appov{gap:0;justify-content:flex-start;background:#000}#appov .top{width:100%;padding:8px 10px}#appov .scr{width:100%;height:auto;flex:1;border:0;border-radius:0;outline:0}}
 </style>
 <section class="view" id="v-demo"><div class="in">
- <div class="dhead"><div><div class="k">Нажмите на любое — откроется как на телефоне</div><h2 class="t">23 живых приложения</h2></div><p class="lead">Каждое — в своём стиле: переключайте вкладки, бронируйте, кладите в корзину. Оплата и закрытые разделы в демо показывают подсказку.</p></div>
+ <h2 class="t appt">Приложения</h2><p class="appsub">Это не картинки — каждое приложение открывается и работает. Попробуйте записаться, оплатить, получить бонус.</p>
+ <div class="appsw"><button type="button" data-go="demo" class="on">Примеры <i>23</i></button><button type="button" data-go="why">Функции <i class="fcnt"></i></button></div>
+ <div class="dhead" hidden><div><div class="k">Нажмите на любое — откроется как на телефоне</div><h2 class="t">23 живых приложения</h2></div><p class="lead">Каждое — в своём стиле: переключайте вкладки, бронируйте, кладите в корзину. Оплата и закрытые разделы в демо показывают подсказку.</p></div>
  <div class="dtools"><label class="dsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="dq" type="search" placeholder="Найти: салон, вилла, Дубай…" autocomplete="off" aria-label="Поиск по приложениям"></label></div>
  <div class="recent" id="recent" hidden></div>
  <div class="dch" id="dch"></div>
@@ -446,7 +448,8 @@ h2.t{font-size:clamp(30px,4.6vw,48px);margin:4px 0 12px}
 .mk-ba{display:grid;grid-template-columns:1fr 1fr;gap:5px}.mk-ba div{position:relative}.mk-ba img{width:100%;height:96px;object-fit:cover;border-radius:10px;display:block}.mk-ba span{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(0,0,0,.6)}.mk-bar2{height:5px;border-radius:5px;background:#222}.mk-bar2 i{display:block;height:100%;border-radius:5px;background:#9fd3b0}
 </style>
 <section class="view" id="v-why"><div class="in">
- <h2 class="t">Что умеет приложение</h2>
+ <h2 class="t appt">Приложения</h2><p class="appsub">Что умеет приложение. Нажмите на функцию — откроется живой пример.</p>
+ <div class="appsw"><button type="button" data-go="demo">Примеры <i>23</i></button><button type="button" data-go="why" class="on">Функции <i class="fcnt"></i></button></div>
  <div class="segs" id="segs"><button class="on" data-seg="f">Функции</button><button data-seg="c">Сайт или приложение</button><button data-seg="p">Пуши</button></div>
  <div class="seg on" id="seg-f"><div class="fst" id="fst"></div><div class="goal" id="goal" hidden><button class="on" data-goal="all">Все</button><button data-goal="sales">Больше продаж</button><button data-goal="ret">Возврат клиентов</button><button data-goal="time">Экономия времени</button></div><div class="f3d" id="f3d"><div class="c3s" id="f3s"></div><button type="button" class="c3a l" aria-label="Предыдущая">‹</button><button type="button" class="c3a r" aria-label="Следующая">›</button></div><div class="c3c" id="f3c"></div><div class="feat" id="feat"></div></div>
  <div class="seg" id="seg-c"><p class="lead" style="margin-bottom:14px">Сайт ждёт клиента. Приложение само к нему приходит — вот в чём разница на каждом шаге.</p><ul class="ckl" id="ckl"><li><i aria-hidden="true">✓</i><div><span class="ck-l">Как клиент попадает</span><b>одна кнопка в чате Telegram</b><small class="ck-o"><span class="ck-s">Сайт:</span> <s>поиск, реклама, ссылка в био</s></small></div></li><li><i aria-hidden="true">✓</i><div><span class="ck-l">Регистрация</span><b>не нужна — Telegram уже знает клиента</b><small class="ck-o"><span class="ck-s">Сайт:</span> <s>формы, пароль, подтверждение почты</s></small></div></li><li><i aria-hidden="true">✓</i><div><span class="ck-l">Бронь и оплата</span><b>в одном окне за 30 секунд</b><small class="ck-o"><span class="ck-s">Сайт:</span> <s>несколько страниц и переходов</s></small></div></li><li><i aria-hidden="true">✓</i><div><span class="ck-l">Напоминания</span><b>пуши в Telegram, их читают сразу</b><small class="ck-o"><span class="ck-s">Сайт:</span> <s>нет или только письмо на почту</s></small></div></li><li><i aria-hidden="true">✓</i><div><span class="ck-l">Возврат клиента</span><b>пуши, бонусы и повтор в 1 клик</b><small class="ck-o"><span class="ck-s">Сайт:</span> <s>только через новую рекламу</s></small></div></li><li><i aria-hidden="true">✓</i><div><span class="ck-l">Чат с менеджером</span><b>тот же Telegram, вся история рядом</b><small class="ck-o"><span class="ck-s">Сайт:</span> <s>отдельный виджет или мессенджер</s></small></div></li><li><i aria-hidden="true">✓</i><div><span class="ck-l">Бонусы и клубная карта</span><b>карта клиента прямо в приложении</b><small class="ck-o"><span class="ck-s">Сайт:</span> <s>редко, отдельной программой</s></small></div></li><li><i aria-hidden="true">✓</i><div><span class="ck-l">Отзывы</span><b>оценка в 1 касание после визита</b><small class="ck-o"><span class="ck-s">Сайт:</span> <s>просите вручную в переписке</s></small></div></li><li><i aria-hidden="true">✓</i><div><span class="ck-l">Данные о клиентах</span><b>имя, история заказов и предпочтения</b><small class="ck-o"><span class="ck-s">Сайт:</span> <s>анонимные визиты</s></small></div></li><li><i aria-hidden="true">✓</i><div><span class="ck-l">Скорость на телефоне</span><b>открывается мгновенно внутри Telegram</b><small class="ck-o"><span class="ck-s">Сайт:</span> <s>зависит от сайта и связи</s></small></div></li></ul><div class="cmp2" id="cmp"></div></div>
@@ -713,7 +716,6 @@ nav .ls{display:none}
 <nav aria-label="Разделы">
  <button data-go="home" aria-label="Okeanite — главная"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4.5 13.2c2.5-1.6 5-1.6 7.5 0s5 1.6 7.5 0" opacity=".75"/></svg><span>Okeanite</span></button>
  <button data-go="demo"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/></svg><span>Приложения</span></button>
- <button data-go="why"><svg viewBox="0 0 24 24"><path d="M11 3.5l1.9 5.3 5.3 1.9-5.3 1.9L11 17.9l-1.9-5.3-5.3-1.9 5.3-1.9z"/><path d="M18.5 15.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>Функции</span></button>
  <button data-go="build"><svg viewBox="0 0 24 24"><path d="M3.5 12V4.5H11l9.5 9.5-7.5 7.5z"/><circle cx="7.6" cy="8.6" r="1.3"/></svg><span>Цена</span><i class="nbadge" id="nb"></i></button>
  <button data-go="svc"><svg viewBox="0 0 24 24"><path d="M3.5 17l6-6 4 4 7-7"/><path d="M15 8h5.5v5.5"/></svg><span>Реклама</span></button>
  <button data-go="bonus"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11.5" rx="2"/><path d="M3 9h18M12 9v11.5"/><path d="M12 9c-1.6-3.6-6-4.2-6-1.6C6 9 12 9 12 9zM12 9c1.6-3.6 6-4.2 6-1.6C18 9 12 9 12 9z"/></svg><span>Бонусы</span></button>
@@ -855,7 +857,7 @@ function renderApps(){
  const list = APPS.filter(a=>(grp==='all'||a[3]===grp||(grp==='fav'&&favs.has(a[0]))) && (!q || (a[1]+' '+a[2]+' '+a[5]+' '+(CITY[a[0]]||'')).toLowerCase().includes(q)));
  window.__list = list.map(a=>a[0]);
  const em = document.getElementById('dempty'); if (em) em.hidden = list.length>0;
- $('#agrid').innerHTML = list.map((a,n)=>`<button class="ac phc" data-app="apps/${a[0]}/index.html" data-name="${esc(a[1]+' · '+a[2])}" style="--acc:${a[6]};--d:${n%5}"><div class="pf"><img src="img/screens/${a[0]==='karmi'?'karmi-start':a[0]+'-home'}.jpg" alt="" loading="lazy">${a[8]?'<span class="full">полное приложение</span>':''}<span class="afav ${favs.has(a[0])?'on':''}" data-fav="${a[0]}" role="button" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg></span></div><div class="pb"><span class="ico logo">${LOGO[a[0]]||esc(a[7])}</span><span class="pt"><b>${esc(a[1])}</b><small>${esc(a[2])}</small></span></div></button>`).join('');
+ $('#agrid').innerHTML = list.map((a,n)=>`<button class="ac phc" data-app="apps/${a[0]}/index.html" data-name="${esc(a[1]+' · '+a[2])}" style="--acc:${a[6]};--d:${n%5}"><div class="pf"><img src="img/screens/${a[0]==='karmi'?'karmi-start':a[0]+'-home'}.jpg" alt="" loading="lazy">${a[8]?'<span class="full">полное приложение</span>':''}<span class="tryp">▶ Попробовать</span><span class="afav ${favs.has(a[0])?'on':''}" data-fav="${a[0]}" role="button" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg></span></div><div class="pb"><span class="ico logo">${LOGO[a[0]]||esc(a[7])}</span><span class="pt"><b>${esc(a[1])}</b><small>${esc(a[2])}</small></span></div></button>`).join('');
 }
 $('#dch').addEventListener('click', e => { const b = e.target.closest('[data-grp]'); if (b){ grp = b.dataset.grp; renderApps(); } });
 renderApps();
@@ -1005,7 +1007,7 @@ function showDisc(){}
 })();
 function go(v){ if(!document.getElementById('v-'+v)) v='home'; if (document.startViewTransition && !go._vt && !matchMedia('(prefers-reduced-motion: reduce)').matches && document.querySelector('.view.on') && document.querySelector('.view.on').id !== 'v-'+v){ go._vt = 1; const t = document.startViewTransition(() => go(v)); t.finished.finally(() => { go._vt = 0; }); return; } if (!VIEWS.includes(v)) v = 'home'; if (v === 'build') showDisc();
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on', x.id==='v-'+v));
- document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('on', n.dataset.go===v || (v==='about'&&n.dataset.go==='home')));
+ document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('on', n.dataset.go===v || (v==='about'&&n.dataset.go==='home') || (v==='why'&&n.dataset.go==='demo')));
  const cur = document.getElementById('v-'+v); if (cur) cur.scrollTop = 0; }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b){ e.preventDefault(); const v = b.dataset.go; if (location.hash !== '#'+v) location.hash = v; else go(v); } });
 addEventListener('hashchange', () => go(location.hash.slice(1)));
@@ -1604,7 +1606,7 @@ window.__FTH={"Каталог": "<svg viewBox=\"0 0 74 110\" xmlns=\"http://www.
  const order=Object.keys(M);
  window.__feat=()=>{feat.classList.add('fsl');
   const list=S.FEAT.slice().sort((a,b)=>order.indexOf(a[1])-order.indexOf(b[1]));
-  feat.innerHTML=list.map(f=>{const m=M[f[1]]||[0,'villa-home'];return `<button type="button" class="fsc" data-fx="${S.FEATKEY[f[1]]||''}" data-grp="${m[0]}"><span class="fth" aria-hidden="true">${window.__FTH[f[1]]||''}</span><span><span class="k2">${esc(G[m[0]][0])}</span><b>${esc(f[1])}</b><small>${esc(f[2])}</small></span><i class="ar" aria-hidden="true">→</i></button>`}).join('');
+  feat.innerHTML=list.map(f=>{const m=M[f[1]]||[0,'villa-home'];return `<button type="button" class="fsc" data-fx="${S.FEATKEY[f[1]]||''}" data-grp="${m[0]}"><span class="fth" aria-hidden="true">${window.__FTH[f[1]]||''}</span><span><span class="k2">${esc(G[m[0]][0])}</span><b>${esc(f[1])}</b><small>${esc(f[2])}</small><i class="try2" aria-hidden="true">▶ Попробовать</i></span></button>`}).join('');
   apply()};
  function apply(){fst.classList.toggle('sel',cur>=0);fst.querySelectorAll('button').forEach(b=>{const on=+b.dataset.g===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   feat.querySelectorAll('.fsc').forEach(c=>c.classList.toggle('hid',cur>=0&&+c.dataset.grp!==cur))}
@@ -2797,7 +2799,7 @@ if(!('IntersectionObserver' in window)){start();return}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)start();else if(tm&&!done){clearInterval(tm);tm=null}}),{root,threshold:.9}).observe(box);
 })();
 </script>
-<script src="okn.js?6"></script>
+<script src="okn.js?7"></script>
 <style>
 #v-bonus .bnx{max-width:640px;margin:0 auto;padding-bottom:140px}
 .bn-rw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 6px}.bn-rw>div{border:1px solid var(--line);border-radius:18px;padding:14px}.bn-rw em{font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}.bn-rw b{display:block;font-size:30px;font-weight:300;letter-spacing:-.02em;margin:6px 0 4px}.bn-rw small{display:block;font-size:12px;color:var(--mut);line-height:1.4}
@@ -2828,5 +2830,15 @@ document.addEventListener('touchstart',function(e){el=e.target.closest&&e.target
 document.addEventListener('touchmove',function(e){if(!el)return;var t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(!md&&(Math.abs(dx)>6||Math.abs(dy)>6))md=Math.abs(dx)>Math.abs(dy)?'h':'v';if(md==='h'&&e.cancelable)e.preventDefault()},{passive:false});
 document.addEventListener('touchend',function(){el=null;md=null},{passive:true});})();
 </script>
+<style>
+.appt{margin-bottom:6px}.appsub{font-size:14px;color:var(--mut);line-height:1.45;max-width:560px;margin:0 0 14px}
+.appsw{display:flex;padding:4px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin:0 0 14px;max-width:420px}
+.appsw button{flex:1;padding:11px 6px;border-radius:14px;font:600 14px var(--fb);color:var(--mut);background:none;transition:background .25s,color .25s}
+.appsw button.on{background:var(--ink);color:#0a0a0a}.appsw i{font-style:normal;font-weight:500;opacity:.55;margin-left:3px}
+#v-why .segs{background:none;border:0;padding:0;gap:6px;flex-wrap:wrap}#v-why .segs button{border:1px solid var(--line);border-radius:99px;padding:8px 13px;flex:none}
+.fsc .try2{display:inline-block;font-style:normal;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:5px 10px;margin-top:8px;color:var(--ink)}#v-demo .dhead[hidden]{display:none}
+.tryp{position:absolute;left:8px;top:8px;z-index:2;background:rgba(10,10,10,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 9px;font:700 10.5px var(--fb);color:#f4f2ee;pointer-events:none}
+</style>
+<script>(function(){try{var n=(typeof FEAT!=='undefined'?FEAT.length:document.querySelectorAll('#v-why .fsc').length)||'';document.querySelectorAll('.fcnt').forEach(function(e){e.textContent=n})}catch(e){}})();</script>
 </body>
 </html>
