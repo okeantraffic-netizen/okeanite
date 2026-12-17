@@ -168,10 +168,11 @@ window.OKC = (function () {
       const l = document.createElement('link'); l.id = 'okcFonts'; l.rel = 'stylesheet';
       /* Manrope, Unbounded 600 и курсив Cormorant уже подключены в index.html: повторное подключение ломает загрузку шрифта */
       l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Playfair+Display:wght@400&family=Oswald:wght@700&family=Prata&family=Tenor+Sans&family=Lora:ital,wght@1,500&family=EB+Garamond:ital,wght@1,500&family=Spectral:wght@300&family=Jost:wght@700&display=swap';
+      fontsReady.css = new Promise(r => { l.onload = l.onerror = r; setTimeout(r, 3000); });
       document.head.appendChild(l);
     }
     const S = STY[style] || STY.cream, list = [S.serif, S.body, S.tag, '700 {s}px Manrope'].map(f => F(f, 80));
-    return Promise.race([Promise.all(list.map(f => document.fonts.load(f, 'АБВабв 0123456789 AaZz «»—№%').catch(() => null))), new Promise(r => setTimeout(r, 3500))]);
+    return Promise.race([(fontsReady.css || Promise.resolve()).then(() => Promise.all(list.map(f => document.fonts.load(f, 'АБВабв 0123456789 AaZz «»—№%').catch(() => null)))), new Promise(r => setTimeout(r, 5000))]);
   }
 
   /* ---------- цвет с фото ---------- */
