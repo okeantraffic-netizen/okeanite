@@ -22,6 +22,7 @@ const EN = {
 "Тёмный люкс":"Dark luxe",
 "Контраст":"Contrast",
 "Люкс":"Luxe",
+"реклама и приложения":"ads and apps",
 "Бумага":"Paper",
 "Журнал":"Magazine",
 "Пудра":"Powder",

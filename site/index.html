@@ -63,7 +63,20 @@ nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;st
 .frame .tape{position:absolute;left:-26px;right:-26px;transform:rotate(-4deg);font-size:13px;padding:6px 0}
 .frame .tape.a{top:-14px}.frame .tape.b{bottom:-12px;transform:rotate(3deg)}
 .lead{font-size:16.5px;color:var(--mut)}.lead b{color:var(--ink);font-weight:600}
+#spl{position:fixed;inset:0;z-index:400;background:#0a0a0a;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:splOut .5s 2.3s forwards}
+#spl b{font:600 40px/1.1 Manrope,system-ui,sans-serif;letter-spacing:.14em;margin-right:-.14em;color:transparent;background:linear-gradient(100deg,#f6f4ef 30%,#fff 38%,#9a9a9a 44%,#4a4a4a 52%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:splSh 1.5s .25s ease-in-out forwards}
+#spl i{display:block;width:270px;height:1px;margin:20px 0 10px;background:rgba(255,255,255,.25);transform:scaleX(0);animation:splLn .8s 1.05s forwards}
+#spl em{font:italic 500 20px "Cormorant Garamond",serif;color:rgba(246,244,239,.75);opacity:0;animation:splIn .6s 1.25s forwards}
+#spl.skip{animation:splOut .3s forwards}
+@keyframes splSh{to{background-position:0 0}}@keyframes splLn{to{transform:scaleX(1)}}@keyframes splIn{to{opacity:1}}@keyframes splOut{to{opacity:0;visibility:hidden}}
+html.tgfs .app{padding-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
+html.tgfs nav{bottom:calc(12px + var(--tg-safe-area-inset-bottom,0px))}
+html.tgfs #toast{top:calc(78px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
+html.tgfs #appov{padding-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
+html.tgfs .tbx{top:calc(14px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
 </style>
+<div id="spl" aria-hidden="true"><b>OKEANITE</b><i></i><em>реклама и приложения</em></div>
+<script>(function(){var e=document.getElementById('spl'),k=0;try{k=sessionStorage.getItem('okSpl')}catch(_){}if(k){e.remove();return}try{sessionStorage.setItem('okSpl','1')}catch(_){}e.addEventListener('click',function(){e.classList.add('skip')});setTimeout(function(){e.remove()},3000)})();</script>
 <div class="app">
 <header class="bar"><b class="brand"><i>Okeanite</i></b><button class="hcta" data-go="start">Обсудить проект</button><div class="lang" id="lang" role="group" aria-label="Язык"><button class="on" data-l="ru">RU</button><button data-l="en">EN</button></div></header>
 <div id="dpbg" aria-hidden="true"></div><div id="dpush" role="dialog" aria-live="polite" aria-label="Скидка 20%"><div class="dp-h"><span class="dp-ap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4.5 13.2c2.5-1.6 5-1.6 7.5 0s5 1.6 7.5 0"/></svg></span><b>OKEANITE</b><em>сейчас</em></div><span class="dp-t"><b>Скидка 20% на ваше приложение</b><small id="dpx"></small></span><div class="dp-a"><button type="button" class="dx">Закрыть</button><button type="button" class="dsave">Сохранить скидку</button></div></div>
@@ -2545,7 +2558,7 @@ nav button span{font-family:Manrope,sans-serif!important;font-weight:300!importa
 .hp-cta b{padding-right:0!important}
 .hp-cta b{white-space:normal!important}
 </style>
-<script src="i18n.js?2"></script>
+<script src="i18n.js?3"></script>
 
 <script>(function(){const S=window.__S,q=document.getElementById('qz');if(!S||!q)return;
 const M={lead:['cat','book','pay','push','rev'],back:['cat','book','push','club','ref','rev','cab'],auto:['cat','book','bot','crm','admin'],all:S.FEATS.map(f=>f[0])};
@@ -2825,7 +2838,7 @@ html,body{overscroll-behavior:none}
 </style>
 <script>
 /* Telegram: не сворачивать мини-приложение свайпом вниз, развернуть на весь экран, чёрная шапка */
-(function(){var w=window.Telegram&&Telegram.WebApp;if(!w||!w.initData)return;try{w.ready();w.expand();if(w.disableVerticalSwipes)w.disableVerticalSwipes();if(w.setHeaderColor)w.setHeaderColor('#0a0a0a');if(w.setBackgroundColor)w.setBackgroundColor('#0a0a0a');if(w.setBottomBarColor)w.setBottomBarColor('#0a0a0a');w.onEvent&&w.onEvent('viewportChanged',function(){if(!w.isExpanded)w.expand()})}catch(e){}})();
+(function(){var w=window.Telegram&&Telegram.WebApp;if(!w||!w.initData)return;try{w.ready();w.expand();try{var fs=function(){document.documentElement.classList.toggle('tgfs',!!w.isFullscreen)};w.onEvent&&w.onEvent('fullscreenChanged',fs);if(w.requestFullscreen&&w.isVersionAtLeast&&w.isVersionAtLeast('8.0')&&/ios|android/.test(w.platform||''))w.requestFullscreen();fs()}catch(_){}if(w.disableVerticalSwipes)w.disableVerticalSwipes();if(w.setHeaderColor)w.setHeaderColor('#0a0a0a');if(w.setBackgroundColor)w.setBackgroundColor('#0a0a0a');if(w.setBottomBarColor)w.setBottomBarColor('#0a0a0a');w.onEvent&&w.onEvent('viewportChanged',function(){if(!w.isExpanded)w.expand()})}catch(e){}})();
 /* Карусели: если палец пошёл вбок — страница не уезжает вниз */
 (function(){var SEL='.c3d,.f3d,.p3d',x0=0,y0=0,el=null,md=null;
 document.addEventListener('touchstart',function(e){el=e.target.closest&&e.target.closest(SEL);md=null;if(el){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
